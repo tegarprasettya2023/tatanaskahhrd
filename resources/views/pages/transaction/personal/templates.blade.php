@@ -290,14 +290,12 @@
             <h5 class="card-title">Standar Prosedur Operasional (SPO)</h5>
             <ul class="list-unstyled text-start small">
                 <li><i class="bi bi-check-circle text-success"></i> Header & Footer Otomatis</li>
-                <li><i class="bi bi-check-circle text-success"></i> 2 Logo (Kiri & Kanan)</li>
-                <li><i class="bi bi-check-circle text-success"></i> 10 Section dengan Label Edit</li>
                 <li><i class="bi bi-check-circle text-success"></i> Upload Bagan Alir</li>
                 <li><i class="bi bi-check-circle text-success"></i> Rekaman Histori Perubahan</li>
             </ul>
             <a href="{{ route('transaction.personal.spo.create') }}" 
                class="btn btn-primary">
-               <i class="bi bi-plus-circle"></i> Buat SPO
+               <i class="bi bi-plus-circle"></i> Buat Surat
             </a>
         </div>
     </div>
