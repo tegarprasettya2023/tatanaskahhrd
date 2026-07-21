@@ -15,8 +15,8 @@ class PersonalLetterKuasa extends Model
     protected $fillable = [
         'user_id', 
         'kop_type','nomor','letter_date','tempat',
-        'nama_pemberi','nip_pemberi','jabatan_pemberi','alamat_pemberi',
-        'nama_penerima','nip_penerima','jabatan_penerima','alamat_penerima',
+        'nama_pemberi','nip_pemberi','jabatan_pemberi','alamat_pemberi','ttd_pemberi',
+        'nama_penerima','nip_penerima','jabatan_penerima','alamat_penerima','ttd_penerima',
         'isi', 'generated_file'
     ];
 

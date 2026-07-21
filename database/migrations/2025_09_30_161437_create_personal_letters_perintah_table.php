@@ -38,6 +38,7 @@ return new class extends Migration
             // Pembuat/Penandatangan
             $table->string('jabatan_pembuat');
             $table->string('nama_pembuat');
+            $table->longText('ttd_pembuat')->nullable();
             $table->string('nik_pembuat');
             
             // Lampiran - opsional

@@ -95,6 +95,7 @@ class SuratPerintahController extends Controller
             // Pembuat
             'jabatan_pembuat' => 'required|string|max:255',
             'nama_pembuat' => 'required|string|max:255',
+            'ttd_pembuat' => 'nullable|string',
             'nik_pembuat' => 'required|string|max:255',
             
             // Lampiran - opsional, validasi diubah
@@ -174,6 +175,7 @@ class SuratPerintahController extends Controller
             
             'jabatan_pembuat' => 'required|string|max:255',
             'nama_pembuat' => 'required|string|max:255',
+            'ttd_pembuat' => 'nullable|string',
             'nik_pembuat' => 'required|string|max:255',
             
             // Validasi lampiran diubah

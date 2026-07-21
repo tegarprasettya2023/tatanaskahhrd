@@ -17,6 +17,7 @@ use App\Models\PersonalLetterBeritaAcara;
 use App\Models\PersonalLetterKeputusan;
 use App\Models\PersonalLetterDisposisi;
 use App\Models\PersonalLetterSpo;
+use App\Models\PersonalLetterInstruksiKerja;
 use App\Models\User;
 
 class PersonalLettersSeeder extends Seeder
@@ -105,6 +106,11 @@ class PersonalLettersSeeder extends Seeder
         PersonalLetterSpo::factory()->count(15)->create();
         $this->command->info('   ✓ 15 SPO created');
 
+        // Seed IK (Instruksi Kerja)
+        $this->command->info('📝 Creating IK (Instruksi Kerja)...');
+        PersonalLetterInstruksiKerja::factory()->count(15)->create();
+        $this->command->info('   ✓ 15 IK created');
+
         $this->command->newLine();
         $this->command->info('✨ Seeding completed successfully! 🎉');
         $this->command->newLine();
@@ -123,7 +129,8 @@ class PersonalLettersSeeder extends Seeder
             + PersonalLetterBeritaAcara::count()
             + PersonalLetterKeputusan::count()
             + PersonalLetterDisposisi::count()
-            + PersonalLetterSpo::count();
+            + PersonalLetterSpo::count()
+            + PersonalLetterInstruksiKerja::count();
 
         $this->command->table(
             ['Jenis Surat', 'Jumlah'],
@@ -142,6 +149,7 @@ class PersonalLettersSeeder extends Seeder
                 ['Surat Keputusan', PersonalLetterKeputusan::count()],
                 ['Lembar Disposisi', PersonalLetterDisposisi::count()],
                 ['SPO', PersonalLetterSpo::count()],
+                ['IK (Instruksi Kerja)', PersonalLetterInstruksiKerja::count()],
                 ['---', '---'],
                 ['TOTAL', $totalLetters],
             ]

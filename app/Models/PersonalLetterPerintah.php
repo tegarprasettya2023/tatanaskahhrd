@@ -29,6 +29,7 @@ class PersonalLetterPerintah extends Model
         'tembusan', // sekarang array
         'jabatan_pembuat',
         'nama_pembuat',
+        'ttd_pembuat',
         'nik_pembuat',
         'lampiran',
         'generated_file',

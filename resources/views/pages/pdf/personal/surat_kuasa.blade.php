@@ -68,7 +68,17 @@
         }
         .signature-left { float:left; text-align:center; width:40%; }
         .signature-right { float:right; text-align:center; width:40%; }
-        .signature-space { height:60px; }
+        .signature-space { 
+            height:60px; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .signature-space img {
+            height: 55px;
+            max-width: 180px;
+            object-fit: contain;
+        }
     </style>
 </head>
 <body>
@@ -170,8 +180,16 @@
             </td>
         </tr>
         <tr>
-            <td style="height:60px;"></td>
-            <td style="height:60px;"></td>
+            <td style="height:60px; text-align:left;">
+                @if(!empty($letter->ttd_penerima))
+                    <img src="{{ $letter->ttd_penerima }}" alt="Tanda Tangan Penerima Kuasa" style="height:55px; max-width:180px; object-fit:contain;">
+                @endif
+            </td>
+            <td style="height:60px; text-align:right; padding-right:213px;">
+                @if(!empty($letter->ttd_pemberi))
+                    <img src="{{ $letter->ttd_pemberi }}" alt="Tanda Tangan Pemberi Kuasa" style="height:55px; max-width:180px; object-fit:contain;">
+                @endif
+            </td>
         </tr>
         <tr>
             <td style="text-align:left;">{{ $letter->nama_penerima ?? 'Nama Lengkap' }}</td>

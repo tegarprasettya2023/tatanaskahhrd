@@ -35,6 +35,7 @@ return new class extends Migration
             $table->date('tanggal_ttd')->nullable();             
             $table->string('jabatan_pembuat');
             $table->string('nama_pembuat');
+            $table->longText('ttd_pembuat')->nullable();
 
             
             // Tembusan

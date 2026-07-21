@@ -18,6 +18,7 @@ use App\Models\PersonalLetterDisposisi;
 use App\Models\PersonalLetterKeputusan;
 use App\Models\PersonalLetterInstruksiKerja;
 use App\Models\PersonalLetterSPO;
+use App\Models\PersonalLetterProposalMarketing;
 
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -92,6 +93,7 @@ class BasePersonalLetterController extends Controller
             $item->route_prefix = 'surat_undangan';
             return $item;
         });
+
         // Ambil semua surat panggilan
         $panggilan = PersonalLetterPanggilan::query();
         if ($request->filled('search')) {
@@ -113,6 +115,7 @@ class BasePersonalLetterController extends Controller
             $item->route_prefix = 'memo';
             return $item;
         });
+
         // Pengumuman
         $pengumuman = PersonalLetterPengumuman::query();
         if ($request->filled('search')) {
@@ -123,7 +126,8 @@ class BasePersonalLetterController extends Controller
             $item->route_prefix = 'pengumuman';
             return $item;
         });
-        // / Ambil semua notulen
+
+        // Ambil semua notulen
         $notulen = PersonalLetterNotulen::query();
         if ($request->filled('search')) {
             $notulen->search($request->search);
@@ -132,8 +136,8 @@ class BasePersonalLetterController extends Controller
             $item->jenis = 'notulen';
             $item->route_prefix = 'notulen';
             return $item;
-        
         });
+
         // Ambil semua berita acara
         $berita_acara = PersonalLetterBeritaAcara::query();
         if ($request->filled('search')) {
@@ -178,6 +182,27 @@ class BasePersonalLetterController extends Controller
             return $item;
         });
 
+        // Ambil semua IK
+        $ik = PersonalLetterInstruksiKerja::query();
+        if ($request->filled('search')) {
+            $ik->search($request->search);
+        }
+        $ik = $ik->get()->map(function ($item) {
+            $item->jenis = 'ik';
+            $item->route_prefix = 'ik';
+            return $item;
+        });
+
+        $proposalMarketing = PersonalLetterProposalMarketing::query();
+        if ($request->filled('search')) {
+            $proposalMarketing->search($request->search);
+        }
+        $proposalMarketing = $proposalMarketing->get()->map(function ($item) {
+            $item->jenis = 'proposal_marketing';
+            $item->route_prefix = 'proposalmarketing';
+            return $item;
+        });
+
         // Gabungkan semua data
         $all = $perjanjian
             ->concat($dinas)
@@ -193,6 +218,8 @@ class BasePersonalLetterController extends Controller
             ->concat($disposisi)
             ->concat($keputusan)
             ->concat($spo)
+            ->concat($ik)
+            ->concat($proposalMarketing)
             ->sortByDesc('created_at')
             ->values();
 

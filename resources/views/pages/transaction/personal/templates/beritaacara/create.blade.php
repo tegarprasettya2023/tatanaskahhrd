@@ -16,7 +16,7 @@
 @endif
 
 <div class="card mb-4">
-    <form action="{{ route('transaction.personal.beritaacara.store') }}" method="POST">
+    <form action="{{ route('transaction.personal.beritaacara.store') }}" method="POST" id="form-berita-acara">
         @csrf
 
         <div class="card-header">
@@ -69,7 +69,7 @@
             </div>
 
             <div class="col-md-4 mb-3">
-                <label for="nama_pihak_pertama" class="form-label">Nama Pejabat <span class="text-danger">*</span></label>
+                <label for="nama_pihak_pertama" class="form-label">Nama Pihak Pertama <span class="text-danger">*</span></label>
                 <input type="text" class="form-control @error('nama_pihak_pertama') is-invalid @enderror" 
                        id="nama_pihak_pertama" name="nama_pihak_pertama" 
                        placeholder="Nama Lengkap" 
@@ -101,13 +101,27 @@
                 @enderror
             </div>
 
+            {{-- Tanda Tangan Pihak Pertama --}}
+            <div class="col-12 mb-3">
+                <label class="form-label">Tanda Tangan Pihak Pertama</label>
+                <div class="signature-pad-wrapper border rounded p-2" style="max-width: 400px;">
+                    <canvas id="pad_pihak_pertama" class="signature-pad-canvas" style="width:100%; height:150px; touch-action:none; background:#fff;"></canvas>
+                </div>
+                <div class="mt-2">
+                    <button type="button" class="btn btn-sm btn-outline-secondary btn-clear-sign" data-target="pad_pihak_pertama">
+                        <i class="bi bi-eraser"></i> Hapus Tanda Tangan
+                    </button>
+                </div>
+                <input type="hidden" name="ttd_pihak_pertama" id="ttd_pihak_pertama_input">
+            </div>
+
             {{-- Pihak Kedua --}}
             <div class="col-12 mb-4 mt-3">
                 <h6 class="border-bottom pb-2">Pihak Kedua</h6>
             </div>
 
             <div class="col-md-12 mb-3">
-                <label for="pihak_kedua" class="form-label">Pihak Lain <span class="text-danger">*</span></label>
+                <label for="pihak_kedua" class="form-label">Nama Pihak Kedua <span class="text-danger">*</span></label>
                 <input type="text" class="form-control @error('pihak_kedua') is-invalid @enderror" 
                        id="pihak_kedua" name="pihak_kedua" 
                        placeholder="Nama Pihak Kedua" 
@@ -126,6 +140,20 @@
                 @error('nik_pihak_kedua')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
+            </div>
+
+            {{-- Tanda Tangan Pihak Kedua --}}
+            <div class="col-12 mb-3">
+                <label class="form-label">Tanda Tangan Pihak Kedua</label>
+                <div class="signature-pad-wrapper border rounded p-2" style="max-width: 400px;">
+                    <canvas id="pad_pihak_kedua" class="signature-pad-canvas" style="width:100%; height:150px; touch-action:none; background:#fff;"></canvas>
+                </div>
+                <div class="mt-2">
+                    <button type="button" class="btn btn-sm btn-outline-secondary btn-clear-sign" data-target="pad_pihak_kedua">
+                        <i class="bi bi-eraser"></i> Hapus Tanda Tangan
+                    </button>
+                </div>
+                <input type="hidden" name="ttd_pihak_kedua" id="ttd_pihak_kedua_input">
             </div>
 
             {{-- Telah Melaksanakan --}}
@@ -261,6 +289,20 @@
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
             </div>
+
+            {{-- Tanda Tangan Mengetahui/Mengesahkan --}}
+            <div class="col-12 mb-3">
+                <label class="form-label">Tanda Tangan Mengetahui/Mengesahkan</label>
+                <div class="signature-pad-wrapper border rounded p-2" style="max-width: 400px;">
+                    <canvas id="pad_mengetahui" class="signature-pad-canvas" style="width:100%; height:150px; touch-action:none; background:#fff;"></canvas>
+                </div>
+                <div class="mt-2">
+                    <button type="button" class="btn btn-sm btn-outline-secondary btn-clear-sign" data-target="pad_mengetahui">
+                        <i class="bi bi-eraser"></i> Hapus Tanda Tangan
+                    </button>
+                </div>
+                <input type="hidden" name="ttd_mengetahui" id="ttd_mengetahui_input">
+            </div>
         </div>
 
         <div class="card-footer">
@@ -285,10 +327,14 @@
     padding: 10px;
     border-radius: 5px;
 }
+.signature-pad-canvas {
+    cursor: crosshair;
+}
 </style>
 @endpush
 
 @push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.umd.min.js"></script>
 <script>
 document.addEventListener("DOMContentLoaded", function () {
     const wrapper = document.getElementById("kegiatan-wrapper");
@@ -348,6 +394,64 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     updateRemoveButtons();
+
+    // ===== Signature Pad Setup =====
+    const signaturePads = {};
+
+    function resizeCanvas(canvas) {
+        const ratio = Math.max(window.devicePixelRatio || 1, 1);
+        const data = signaturePads[canvas.id] ? signaturePads[canvas.id].toData() : null;
+        canvas.width = canvas.offsetWidth * ratio;
+        canvas.height = canvas.offsetHeight * ratio;
+        canvas.getContext("2d").scale(ratio, ratio);
+        if (signaturePads[canvas.id]) {
+            signaturePads[canvas.id].clear();
+            if (data && data.length) {
+                signaturePads[canvas.id].fromData(data);
+            }
+        }
+    }
+
+    function initSignaturePad(canvasId) {
+        const canvas = document.getElementById(canvasId);
+        const pad = new SignaturePad(canvas, {
+            backgroundColor: 'rgb(255, 255, 255)',
+            penColor: 'rgb(0, 0, 0)'
+        });
+        signaturePads[canvasId] = pad;
+        resizeCanvas(canvas);
+        return pad;
+    }
+
+    ['pad_pihak_pertama', 'pad_pihak_kedua', 'pad_mengetahui'].forEach(function (id) {
+        initSignaturePad(id);
+    });
+
+    window.addEventListener('resize', function () {
+        Object.keys(signaturePads).forEach(function (id) {
+            resizeCanvas(document.getElementById(id));
+        });
+    });
+
+    document.querySelectorAll('.btn-clear-sign').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            const target = btn.getAttribute('data-target');
+            if (signaturePads[target]) {
+                signaturePads[target].clear();
+            }
+        });
+    });
+
+    document.getElementById('form-berita-acara').addEventListener('submit', function () {
+        document.getElementById('ttd_pihak_pertama_input').value =
+            signaturePads['pad_pihak_pertama'].isEmpty() ? '' : signaturePads['pad_pihak_pertama'].toDataURL('image/png');
+
+        document.getElementById('ttd_pihak_kedua_input').value =
+            signaturePads['pad_pihak_kedua'].isEmpty() ? '' : signaturePads['pad_pihak_kedua'].toDataURL('image/png');
+
+        document.getElementById('ttd_mengetahui_input').value =
+            signaturePads['pad_mengetahui'].isEmpty() ? '' : signaturePads['pad_mengetahui'].toDataURL('image/png');
+    });
 });
 </script>
 @endpush

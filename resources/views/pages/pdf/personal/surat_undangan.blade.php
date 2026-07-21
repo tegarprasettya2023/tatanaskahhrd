@@ -56,7 +56,17 @@
             width:100%;
             margin-top:80px; /* tanda tangan agak ke bawah */
         }
-        .signature-space { height:60px; }
+        .signature-space { 
+            height:60px; 
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+        }
+        .signature-space img {
+            height: 55px;
+            max-width: 180px;
+            object-fit: contain;
+        }
         .signature-name { font-weight:bold; }
 
         .tembusan { margin-top:50px; }
@@ -184,7 +194,11 @@
         <div style="text-align:right; margin-bottom:20px;">
             {{ $letter->jabatan_pembuat ?? 'Nama Jabatan' }},
         </div>
-        <div class="signature-space"></div>
+        <div class="signature-space">
+            @if(!empty($letter->ttd_pembuat))
+                <img src="{{ $letter->ttd_pembuat }}" alt="Tanda Tangan">
+            @endif
+        </div>
         <div style="text-align:right; font-weight:bold;">
             {{ $letter->nama_pembuat ?? 'Nama Lengkap' }}
         </div>

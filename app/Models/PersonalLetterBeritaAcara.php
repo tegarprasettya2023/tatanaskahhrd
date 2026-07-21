@@ -19,8 +19,10 @@ class PersonalLetterBeritaAcara extends Model
         'nama_pihak_pertama',
         'nip_pihak_pertama',
         'jabatan_pihak_pertama',
+        'ttd_pihak_pertama',
         'pihak_kedua',
         'nik_pihak_kedua',
+        'ttd_pihak_kedua',
         'telah_melaksanakan',
         'kegiatan',
         'dibuat_berdasarkan',
@@ -29,6 +31,7 @@ class PersonalLetterBeritaAcara extends Model
         'nama_mengetahui',
         'jabatan_mengetahui',
         'nik_mengetahui',
+        'ttd_mengetahui',
         'generated_file',
     ];
 
@@ -37,10 +40,12 @@ class PersonalLetterBeritaAcara extends Model
         'tanggal_ttd' => 'date',
         'kegiatan' => 'array',
     ];
-public function user()
-{
-    return $this->belongsTo(\App\Models\User::class);
-}
+
+    public function user()
+    {
+        return $this->belongsTo(\App\Models\User::class);
+    }
+
     public function scopeSearch($query, $term)
     {
         return $query->where(function ($q) use ($term) {

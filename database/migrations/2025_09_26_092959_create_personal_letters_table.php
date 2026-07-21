@@ -28,12 +28,14 @@ return new class extends Migration
             $table->string('institusi1');
             $table->string('jabatan1');
             $table->string('nama1');
+            $table->longText('ttd_pihak1')->nullable();
             
             // Pihak II
             $table->string('pihak2');
             $table->string('institusi2');
             $table->string('jabatan2');
             $table->string('nama2');
+            $table->longText('ttd_pihak2')->nullable();
             
             // Objek kerja sama
             $table->text('tentang');

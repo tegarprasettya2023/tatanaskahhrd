@@ -25,6 +25,9 @@ use App\Models\PersonalLetterBeritaAcara;
 use App\Models\PersonalLetterDisposisi;
 use App\Models\PersonalLetterKeputusan;
 use App\Models\PersonalLetterSPO;
+use App\Models\PersonalLetterInstruksiKerja;
+use App\Models\PersonalLetterProposalMarketing;
+
 use Carbon\Carbon;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -63,28 +66,29 @@ class PageController extends Controller
         $currentDate = Carbon::now()->translatedFormat('l, d F Y');
         
         // ========== DATA PERSONAL LETTERS ==========
-        // Hitung jumlah setiap jenis surat
-        $perjanjianCount = PersonalLetter::count();
-        $dinasCount = PersonalLetterDinas::count();
-        $keteranganCount = PersonalLetterKeterangan::count();
-        $perintahCount = PersonalLetterPerintah::count();
-        $kuasaCount = PersonalLetterKuasa::count();
-        $undanganCount = PersonalLetterUndangan::count();
-        $panggilanCount = PersonalLetterPanggilan::count();
-        $memoCount = PersonalLetterMemo::count();
-        $pengumumanCount = PersonalLetterPengumuman::count();
-        $notulenCount = PersonalLetterNotulen::count();
+        $perjanjianCount  = PersonalLetter::count();
+        $dinasCount       = PersonalLetterDinas::count();
+        $keteranganCount  = PersonalLetterKeterangan::count();
+        $perintahCount    = PersonalLetterPerintah::count();
+        $kuasaCount       = PersonalLetterKuasa::count();
+        $undanganCount    = PersonalLetterUndangan::count();
+        $panggilanCount   = PersonalLetterPanggilan::count();
+        $memoCount        = PersonalLetterMemo::count();
+        $pengumumanCount  = PersonalLetterPengumuman::count();
+        $notulenCount     = PersonalLetterNotulen::count();
         $beritaAcaraCount = PersonalLetterBeritaAcara::count();
-        $disposisiCount = PersonalLetterDisposisi::count();
-        $keputusanCount = PersonalLetterKeputusan::count();
-        $spoCount = PersonalLetterSPO::count();
+        $disposisiCount   = PersonalLetterDisposisi::count();
+        $keputusanCount   = PersonalLetterKeputusan::count();
+        $spoCount         = PersonalLetterSPO::count();
+        $ikCount          = PersonalLetterInstruksiKerja::count();
+        $proposalMarketingCount = PersonalLetterProposalMarketing::count();
         
         // Total semua surat personal
-        $totalPersonalLetters = $perjanjianCount + $dinasCount + $keteranganCount + 
-                               $perintahCount + $kuasaCount + $undanganCount + 
-                               $panggilanCount + $memoCount + $pengumumanCount + 
-                               $notulenCount + $beritaAcaraCount + $disposisiCount + 
-                               $keputusanCount + $spoCount;
+        $totalPersonalLetters = $perjanjianCount + $dinasCount + $keteranganCount +
+                                $perintahCount + $kuasaCount + $undanganCount +
+                                $panggilanCount + $memoCount + $pengumumanCount +
+                                $notulenCount + $beritaAcaraCount + $disposisiCount +
+                                $keputusanCount + $spoCount + $ikCount + $proposalMarketingCount;
         
         // Surat bulan ini
         $monthlyLetters = PersonalLetter::whereMonth('created_at', date('m'))->count() +
@@ -100,7 +104,9 @@ class PageController extends Controller
                          PersonalLetterBeritaAcara::whereMonth('created_at', date('m'))->count() +
                          PersonalLetterDisposisi::whereMonth('created_at', date('m'))->count() +
                          PersonalLetterKeputusan::whereMonth('created_at', date('m'))->count() +
-                         PersonalLetterSPO::whereMonth('created_at', date('m'))->count();
+                         PersonalLetterSPO::whereMonth('created_at', date('m'))->count() +
+                         PersonalLetterInstruksiKerja::whereMonth('created_at', date('m'))->count() +
+                         PersonalLetterProposalMarketing::whereMonth('created_at', date('m'))->count();
         
         // Surat bulan lalu untuk perbandingan
         $lastMonthLetters = PersonalLetter::whereMonth('created_at', date('m', strtotime('-1 month')))->count() +
@@ -116,7 +122,10 @@ class PageController extends Controller
                            PersonalLetterBeritaAcara::whereMonth('created_at', date('m', strtotime('-1 month')))->count() +
                            PersonalLetterDisposisi::whereMonth('created_at', date('m', strtotime('-1 month')))->count() +
                            PersonalLetterKeputusan::whereMonth('created_at', date('m', strtotime('-1 month')))->count() +
-                           PersonalLetterSPO::whereMonth('created_at', date('m', strtotime('-1 month')))->count();
+                           PersonalLetterSPO::whereMonth('created_at', date('m', strtotime('-1 month')))->count() +
+                           PersonalLetterInstruksiKerja::whereMonth('created_at', date('m', strtotime('-1 month')))->count() +
+                           PersonalLetterProposalMarketing::whereMonth('created_at', date('m', strtotime('-1 month')))->count();
+                           
         
         // Hitung persentase perubahan
         $percentageMonthly = $lastMonthLetters > 0 
@@ -137,13 +146,15 @@ class PageController extends Controller
                        PersonalLetterBeritaAcara::whereDate('created_at', today())->count() +
                        PersonalLetterDisposisi::whereDate('created_at', today())->count() +
                        PersonalLetterKeputusan::whereDate('created_at', today())->count() +
-                       PersonalLetterSPO::whereDate('created_at', today())->count();
-        
+                       PersonalLetterSPO::whereDate('created_at', today())->count() +
+                       PersonalLetterInstruksiKerja::whereDate('created_at', today())->count() +
+                       PersonalLetterProposalMarketing::whereDate('created_at', today())->count();
+
         // Data untuk chart trend bulanan (12 bulan terakhir)
         $monthlyData = [];
         for ($i = 11; $i >= 0; $i--) {
             $month = date('m', strtotime("-{$i} months"));
-            $year = date('Y', strtotime("-{$i} months"));
+            $year  = date('Y', strtotime("-{$i} months"));
             
             $count = PersonalLetter::whereMonth('created_at', $month)->whereYear('created_at', $year)->count() +
                     PersonalLetterDinas::whereMonth('created_at', $month)->whereYear('created_at', $year)->count() +
@@ -158,8 +169,10 @@ class PageController extends Controller
                     PersonalLetterBeritaAcara::whereMonth('created_at', $month)->whereYear('created_at', $year)->count() +
                     PersonalLetterDisposisi::whereMonth('created_at', $month)->whereYear('created_at', $year)->count() +
                     PersonalLetterKeputusan::whereMonth('created_at', $month)->whereYear('created_at', $year)->count() +
-                    PersonalLetterSPO::whereMonth('created_at', $month)->whereYear('created_at', $year)->count();
-            
+                    PersonalLetterSPO::whereMonth('created_at', $month)->whereYear('created_at', $year)->count() +
+                    PersonalLetterInstruksiKerja::whereMonth('created_at', $month)->whereYear('created_at', $year)->count() +
+                    PersonalLetterProposalMarketing::whereMonth('created_at', $month)->whereYear('created_at', $year)->count();
+
             $monthlyData[] = $count;
         }
 
@@ -180,6 +193,8 @@ class PageController extends Controller
             'disposisiCount',
             'keputusanCount',
             'spoCount',
+            'ikCount',
+            'proposalMarketingCount',
             'totalPersonalLetters',
             'monthlyLetters',
             'percentageMonthly',
@@ -199,55 +214,48 @@ class PageController extends Controller
         ]);
     }
 
-/**
- * Update profile dengan upload/ganti gambar
- * @param UpdateUserRequest $request
- * @return RedirectResponse
- */
-public function profileUpdate(UpdateUserRequest $request): RedirectResponse
-{
-    try {
-        $user = auth()->user();
-        $newProfile = $request->validated();
+    /**
+     * Update profile dengan upload/ganti gambar
+     * @param UpdateUserRequest $request
+     * @return RedirectResponse
+     */
+    public function profileUpdate(UpdateUserRequest $request): RedirectResponse
+    {
+        try {
+            $user = auth()->user();
+            $newProfile = $request->validated();
 
-        // Hapus profile_picture dari array dulu
-        unset($newProfile['profile_picture']);
+            unset($newProfile['profile_picture']);
 
-        // Proses upload foto baru
-        if ($request->hasFile('profile_picture')) {
-            // Hapus foto lama jika ada
-            $oldValue = $user->getAttributes()['profile_picture'] ?? null;
-            if (!empty($oldValue)) {
-                $filename = basename($oldValue);
-                Storage::delete('public/avatars/' . $filename);
+            if ($request->hasFile('profile_picture')) {
+                $oldValue = $user->getAttributes()['profile_picture'] ?? null;
+                if (!empty($oldValue)) {
+                    $filename = basename($oldValue);
+                    Storage::delete('public/avatars/' . $filename);
+                }
+
+                $file = $request->file('profile_picture');
+                $filename = time() . '-' . uniqid() . '.' . $file->getClientOriginalExtension();
+                $file->storeAs('public/avatars', $filename);
+
+                $newProfile['profile_picture'] = asset('storage/avatars/' . $filename);
             }
 
-            // Upload foto baru
-            $file = $request->file('profile_picture');
-            $filename = time() . '-' . uniqid() . '.' . $file->getClientOriginalExtension();
-            $file->storeAs('public/avatars', $filename);
+            $user->update($newProfile);
 
-            // Simpan FULL URL ke database
-            $newProfile['profile_picture'] = asset('storage/avatars/' . $filename);
+            return back()->with('success', 'Profil berhasil diperbarui!');
+        } catch (\Throwable $exception) {
+            return back()->with('error', $exception->getMessage());
         }
-
-        // Update user
-        $user->update($newProfile);
-
-        return back()->with('success', 'Profil berhasil diperbarui!');
-    } catch (\Throwable $exception) {
-        return back()->with('error', $exception->getMessage());
     }
-}
 
- public function passwordUpdate(Request $request): RedirectResponse
+    public function passwordUpdate(Request $request): RedirectResponse
     {
         try {
             $validated = $request->validate([
                 'current_password' => ['required', 'current_password'],
                 'new_password' => ['required', 'confirmed', 'min:8'],
             ], [
-                // 👇 TAMBAHKAN CUSTOM MESSAGES INI
                 'current_password.current_password' => 'Password lama yang Anda masukkan salah!',
                 'new_password.required' => 'Password baru wajib diisi!',
                 'new_password.min' => 'Password baru minimal 8 karakter!',
@@ -263,7 +271,6 @@ public function profileUpdate(UpdateUserRequest $request): RedirectResponse
             return back()->with('success', 'Password berhasil diperbarui! 🔒');
             
         } catch (\Illuminate\Validation\ValidationException $exception) {
-            // 👇 TAMBAHKAN CATCH BLOCK INI
             return back()
                 ->withErrors($exception->validator)
                 ->withInput()

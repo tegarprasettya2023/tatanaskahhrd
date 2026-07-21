@@ -4,7 +4,7 @@
 <x-breadcrumb :values="[__('menu.transaction.menu'), 'Surat Pribadi', 'Surat Kuasa']" />
 
 <div class="card mb-4">
-    <form action="{{ route('transaction.personal.suratkuasa.update', $data->id) }}" method="POST">
+    <form action="{{ route('transaction.personal.suratkuasa.update', $data->id) }}" method="POST" id="letterForm">
         @csrf
         @method('PUT')
         <input type="hidden" name="template_type" value="suratkuasa">
@@ -67,6 +67,20 @@
                     :value="old('alamat_pemberi', $data->alamat_pemberi)" />
             </div>
 
+            {{-- Tanda Tangan Pemberi Kuasa --}}
+            <div class="col-12 mb-3">
+                <label class="form-label">Tanda Tangan Pemberi Kuasa</label>
+                <div class="signature-pad-wrapper border rounded p-2" style="max-width: 400px;">
+                    <canvas id="pad_pemberi" class="signature-pad-canvas" style="width:100%; height:150px; touch-action:none; background:#fff;"></canvas>
+                </div>
+                <div class="mt-2">
+                    <button type="button" class="btn btn-sm btn-outline-secondary btn-clear-sign" data-target="pad_pemberi">
+                        <i class="bi bi-eraser"></i> Hapus Tanda Tangan
+                    </button>
+                </div>
+                <input type="hidden" name="ttd_pemberi" id="ttd_pemberi_input" value="{{ old('ttd_pemberi', $data->ttd_pemberi) }}">
+            </div>
+
             {{-- Penerima Kuasa --}}
             <div class="col-12 mb-4 mt-3">
                 <h6 class="border-bottom pb-2">Penerima Kuasa</h6>
@@ -87,6 +101,20 @@
             <div class="col-md-6 mb-3">
                 <x-input-form name="alamat_penerima" label="Alamat"
                     :value="old('alamat_penerima', $data->alamat_penerima)" />
+            </div>
+
+            {{-- Tanda Tangan Penerima Kuasa --}}
+            <div class="col-12 mb-3">
+                <label class="form-label">Tanda Tangan Penerima Kuasa</label>
+                <div class="signature-pad-wrapper border rounded p-2" style="max-width: 400px;">
+                    <canvas id="pad_penerima" class="signature-pad-canvas" style="width:100%; height:150px; touch-action:none; background:#fff;"></canvas>
+                </div>
+                <div class="mt-2">
+                    <button type="button" class="btn btn-sm btn-outline-secondary btn-clear-sign" data-target="pad_penerima">
+                        <i class="bi bi-eraser"></i> Hapus Tanda Tangan
+                    </button>
+                </div>
+                <input type="hidden" name="ttd_penerima" id="ttd_penerima_input" value="{{ old('ttd_penerima', $data->ttd_penerima) }}">
             </div>
 
             {{-- Keperluan --}}
@@ -111,3 +139,102 @@
     </form>
 </div>
 @endsection
+
+@push('style')
+<style>
+.signature-pad-canvas {
+    cursor: crosshair;
+}
+</style>
+@endpush
+
+@push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.umd.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    // ===== Signature Pad Setup (dengan preload tanda tangan lama) =====
+    const signaturePads = {};
+    const existingSignatures = {
+        pad_pemberi: document.getElementById('ttd_pemberi_input').value,
+        pad_penerima: document.getElementById('ttd_penerima_input').value
+    };
+
+    function resizeCanvasAndKeepData(canvas, keepData) {
+        const ratio = Math.max(window.devicePixelRatio || 1, 1);
+        const prevData = keepData !== undefined ? keepData : (signaturePads[canvas.id] ? signaturePads[canvas.id].toData() : null);
+        canvas.width = canvas.offsetWidth * ratio;
+        canvas.height = canvas.offsetHeight * ratio;
+        canvas.getContext("2d").scale(ratio, ratio);
+        if (signaturePads[canvas.id]) {
+            signaturePads[canvas.id].clear();
+            if (prevData && prevData.length) {
+                signaturePads[canvas.id].fromData(prevData);
+            }
+        }
+    }
+
+    function loadImageToCanvas(canvasId, dataUrl) {
+        const canvas = document.getElementById(canvasId);
+        const ctx = canvas.getContext('2d');
+        const img = new Image();
+        img.onload = function () {
+            const ratio = Math.max(window.devicePixelRatio || 1, 1);
+            ctx.drawImage(img, 0, 0, canvas.width / ratio, canvas.height / ratio);
+        };
+        img.src = dataUrl;
+    }
+
+    function initSignaturePad(canvasId) {
+        const canvas = document.getElementById(canvasId);
+        const pad = new SignaturePad(canvas, {
+            backgroundColor: 'rgb(255, 255, 255)',
+            penColor: 'rgb(0, 0, 0)'
+        });
+        signaturePads[canvasId] = pad;
+        resizeCanvasAndKeepData(canvas, []);
+
+        if (existingSignatures[canvasId]) {
+            loadImageToCanvas(canvasId, existingSignatures[canvasId]);
+        }
+        return pad;
+    }
+
+    ['pad_pemberi', 'pad_penerima'].forEach(function (id) {
+        initSignaturePad(id);
+    });
+
+    window.addEventListener('resize', function () {
+        Object.keys(signaturePads).forEach(function (id) {
+            resizeCanvasAndKeepData(document.getElementById(id));
+        });
+    });
+
+    document.querySelectorAll('.btn-clear-sign').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            const target = btn.getAttribute('data-target');
+            if (signaturePads[target]) {
+                signaturePads[target].clear();
+                existingSignatures[target] = '';
+            }
+        });
+    });
+
+    document.getElementById('letterForm').addEventListener('submit', function () {
+        function resolveSignature(padId, inputId) {
+            const pad = signaturePads[padId];
+            const input = document.getElementById(inputId);
+            if (!pad.isEmpty()) {
+                input.value = pad.toDataURL('image/png');
+            } else if (existingSignatures[padId]) {
+                input.value = existingSignatures[padId];
+            } else {
+                input.value = '';
+            }
+        }
+
+        resolveSignature('pad_pemberi', 'ttd_pemberi_input');
+        resolveSignature('pad_penerima', 'ttd_penerima_input');
+    });
+});
+</script>
+@endpush

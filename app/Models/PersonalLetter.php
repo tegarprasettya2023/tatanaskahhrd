@@ -22,10 +22,12 @@ class PersonalLetter extends Model
         'institusi1',
         'jabatan1',
         'nama1',
+        'ttd_pihak1',
         'pihak2',
         'institusi2',
         'jabatan2',
         'nama2',
+        'ttd_pihak2',
         'tentang',
         'pasal_data',
         // Surat Dinas

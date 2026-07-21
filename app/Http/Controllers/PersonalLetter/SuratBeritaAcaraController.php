@@ -70,8 +70,10 @@ class SuratBeritaAcaraController extends Controller
             'nama_pihak_pertama' => 'required|string|max:255',
             'nip_pihak_pertama' => 'required|string|max:255',
             'jabatan_pihak_pertama' => 'required|string|max:255',
+            'ttd_pihak_pertama' => 'nullable|string',
             'pihak_kedua' => 'required|string|max:255',
             'nik_pihak_kedua' => 'nullable|string|max:255',
+            'ttd_pihak_kedua' => 'nullable|string',
             'telah_melaksanakan' => 'required|string',
             'kegiatan' => 'required|array',
             'kegiatan.*' => 'required|string',
@@ -81,6 +83,7 @@ class SuratBeritaAcaraController extends Controller
             'nama_mengetahui' => 'required|string|max:255',
             'jabatan_mengetahui' => 'required|string|max:255',
             'nik_mengetahui' => 'nullable|string|max:255',
+            'ttd_mengetahui' => 'nullable|string',
         ]);
 
         $validated['user_id'] = auth()->id();
@@ -114,8 +117,10 @@ class SuratBeritaAcaraController extends Controller
             'nama_pihak_pertama' => 'required|string|max:255',
             'nip_pihak_pertama' => 'required|string|max:255',
             'jabatan_pihak_pertama' => 'required|string|max:255',
+            'ttd_pihak_pertama' => 'nullable|string',
             'pihak_kedua' => 'required|string|max:255',
             'nik_pihak_kedua' => 'nullable|string|max:255',
+            'ttd_pihak_kedua' => 'nullable|string',
             'telah_melaksanakan' => 'required|string',
             'kegiatan' => 'required|array',
             'kegiatan.*' => 'required|string',
@@ -125,6 +130,7 @@ class SuratBeritaAcaraController extends Controller
             'nama_mengetahui' => 'required|string|max:255',
             'jabatan_mengetahui' => 'required|string|max:255',
             'nik_mengetahui' => 'nullable|string|max:255',
+            'ttd_mengetahui' => 'nullable|string',
         ]);
 
         $letter->update($validated);

@@ -78,6 +78,7 @@ class SuratKeteranganController extends Controller
             'isi_keterangan' => 'required|string',
             'jabatan_pembuat' => 'required|string|max:255',
             'nama_pembuat' => 'required|string|max:255',
+            'ttd_pembuat' => 'nullable|string',
             'nik_pembuat' => 'required|string|max:255',
         ]);
 
@@ -119,6 +120,7 @@ class SuratKeteranganController extends Controller
             'isi_keterangan' => 'required|string',
             'jabatan_pembuat' => 'required|string|max:255',
             'nama_pembuat' => 'required|string|max:255',
+            'ttd_pembuat' => 'nullable|string',
             'nik_pembuat' => 'required|string|max:255',
         ]);
 

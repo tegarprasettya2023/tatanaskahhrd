@@ -28,6 +28,7 @@ class PersonalLetterKeterangan extends Model
         'isi_keterangan',
         'jabatan_pembuat',
         'nama_pembuat',
+        'ttd_pembuat',
         'nik_pembuat',
         'generated_file',
     ];

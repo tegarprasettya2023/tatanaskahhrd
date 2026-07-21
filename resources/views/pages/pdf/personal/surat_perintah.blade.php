@@ -91,6 +91,15 @@
         
         .signature-space { 
             height: 60px; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .signature-space img {
+            height: 55px;
+            max-width: 180px;
+            object-fit: contain;
         }
         
         .signature-name { 
@@ -287,7 +296,11 @@
     <div class="signature" style="margin-bottom: 80px;">
         <div>{{ $letter->tempat ?? 'Surabaya' }}, {{ $letter->formatted_letter_date ?? '................' }}</div>
         <div>{{ $letter->jabatan_pembuat ?? 'Nama Jabatan' }},</div>
-        <div class="signature-space"></div>
+        <div class="signature-space">
+            @if(!empty($letter->ttd_pembuat))
+                <img src="{{ $letter->ttd_pembuat }}" alt="Tanda Tangan">
+            @endif
+        </div>
         <div class="signature-name">{{ $letter->nama_pembuat ?? 'Nama Pejabat' }}</div>
         <div>{{ $letter->nik_pembuat ?? 'NIK Pegawai' }}</div>
     </div>

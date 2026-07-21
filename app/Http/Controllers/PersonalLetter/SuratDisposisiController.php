@@ -76,6 +76,7 @@ class SuratDisposisiController extends Controller
             'kepada' => 'nullable|string',
             'ringkasan_isi' => 'nullable|string',
             'instruksi_1' => 'nullable|string',
+            'lampiran_kiri' => 'nullable|string',
             'tanggal_pembuatan' => 'nullable|date',
             'no_agenda' => 'nullable|string',
             'signature' => 'nullable|string',
@@ -83,6 +84,7 @@ class SuratDisposisiController extends Controller
             'tanggal_diserahkan' => 'nullable|date',
             'tanggal_kembali' => 'nullable|date',
             'instruksi_2' => 'nullable|string',
+            'lampiran_kanan' => 'nullable|string',
         ]);
 
         $validated['user_id'] = auth()->id();
@@ -120,6 +122,7 @@ class SuratDisposisiController extends Controller
             'kepada' => 'nullable|string',
             'ringkasan_isi' => 'nullable|string',
             'instruksi_1' => 'nullable|string',
+            'lampiran_kiri' => 'nullable|string',
             'tanggal_pembuatan' => 'nullable|date',
             'no_agenda' => 'nullable|string',
             'signature' => 'nullable|string',
@@ -127,6 +130,7 @@ class SuratDisposisiController extends Controller
             'tanggal_diserahkan' => 'nullable|date',
             'tanggal_kembali' => 'nullable|date',
             'instruksi_2' => 'nullable|string',
+            'lampiran_kanan' => 'nullable|string',
         ]);
 
         $letter->update($validated);

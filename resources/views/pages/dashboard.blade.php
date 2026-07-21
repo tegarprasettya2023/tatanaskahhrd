@@ -2,43 +2,30 @@
 
 @push('style')
     <link rel="stylesheet" href="{{ asset('sneat/vendor/libs/apex-charts/apex-charts.css') }}" />
-    <!-- Favicon -->
     <link rel="icon" href="{{ asset('logoglen.ico') }}" type="image/x-icon">
     
     <style>
-        /* ApexCharts Legend Fix - ONLY for Light Mode */
         html.light-style .apexcharts-legend {
             background-color: #ffffff !important;
             padding: 10px !important;
             border-radius: 6px !important;
         }
-        
-        html.light-style .apexcharts-legend-text {
-            color: #000000 !important;
-        }
+        html.light-style .apexcharts-legend-text { color: #000000 !important; }
 
-        /* Dark themes - NO background, white text */
         html.dark-style .apexcharts-legend,
         html.blue-style .apexcharts-legend,
         html.green-style .apexcharts-legend,
         html.purple-style .apexcharts-legend,
-        html.red-style .apexcharts-legend {
-            background-color: transparent !important;
-        }
+        html.red-style .apexcharts-legend { background-color: transparent !important; }
 
         html.dark-style .apexcharts-legend-text,
         html.blue-style .apexcharts-legend-text,
         html.green-style .apexcharts-legend-text,
         html.purple-style .apexcharts-legend-text,
-        html.red-style .apexcharts-legend-text {
-            color: #ffffff !important;
-        }
+        html.red-style .apexcharts-legend-text { color: #ffffff !important; }
 
-        /* Chart labels in center - Dynamic based on theme */
         html.light-style .apexcharts-datalabel-label,
-        html.light-style .apexcharts-datalabel-value {
-            fill: #000000 !important;
-        }
+        html.light-style .apexcharts-datalabel-value { fill: #000000 !important; }
 
         html.dark-style .apexcharts-datalabel-label,
         html.dark-style .apexcharts-datalabel-value,
@@ -49,15 +36,10 @@
         html.purple-style .apexcharts-datalabel-label,
         html.purple-style .apexcharts-datalabel-value,
         html.red-style .apexcharts-datalabel-label,
-        html.red-style .apexcharts-datalabel-value {
-            fill: #ffffff !important;
-        }
+        html.red-style .apexcharts-datalabel-value { fill: #ffffff !important; }
 
-        /* Line chart axis labels */
         html.light-style .apexcharts-xaxis-label,
-        html.light-style .apexcharts-yaxis-label {
-            fill: #000000 !important;
-        }
+        html.light-style .apexcharts-yaxis-label { fill: #000000 !important; }
 
         html.dark-style .apexcharts-xaxis-label,
         html.dark-style .apexcharts-yaxis-label,
@@ -68,35 +50,28 @@
         html.purple-style .apexcharts-xaxis-label,
         html.purple-style .apexcharts-yaxis-label,
         html.red-style .apexcharts-xaxis-label,
-        html.red-style .apexcharts-yaxis-label {
-            fill: #ffffff !important;
-        }
+        html.red-style .apexcharts-yaxis-label { fill: #ffffff !important; }
     </style>
 @endpush
 
 @push('script')
     <script src="{{ asset('sneat/vendor/libs/apex-charts/apexcharts.js') }}"></script>
     <script>
-        // Detect current theme untuk chart colors
         function getChartTextColor() {
             const htmlClass = document.documentElement.className;
             if (htmlClass.includes('light-style')) {
-                return '#000000'; // Black for light mode
+                return '#000000';
             } else {
-                return '#ffffff'; // White for dark themes
+                return '#ffffff';
             }
         }
 
-        // Chart untuk jenis surat
         const letterTypeOptions = {
-            chart: {
-                type: 'donut',
-                height: 280
-            },
+            chart: { type: 'donut', height: 280 },
             series: [
-                {{ $perjanjianCount }}, 
-                {{ $dinasCount }}, 
-                {{ $keteranganCount }}, 
+                {{ $perjanjianCount }},
+                {{ $dinasCount }},
+                {{ $keteranganCount }},
                 {{ $perintahCount }},
                 {{ $kuasaCount }},
                 {{ $undanganCount }},
@@ -107,12 +82,14 @@
                 {{ $beritaAcaraCount }},
                 {{ $disposisiCount }},
                 {{ $keputusanCount }},
-                {{ $spoCount }}
+                {{ $spoCount }},
+                {{ $ikCount }},
+                {{ $proposalMarketingCount }}
             ],
             labels: [
-                'Perjanjian', 
-                'Surat Dinas', 
-                'Keterangan', 
+                'Perjanjian',
+                'Surat Dinas',
+                'Keterangan',
                 'Perintah',
                 'Kuasa',
                 'Undangan',
@@ -123,33 +100,27 @@
                 'Berita Acara',
                 'Disposisi',
                 'Keputusan',
-                'SPO'
+                'SPO',
+                'IK',
+                'Proposal Marketing'
             ],
-            colors: ['#696cff', '#03c3ec', '#71dd37', '#ffab00', '#ff3e1d', '#8e44ad', '#2ecc71', '#e74c3c', '#3498db', '#f39c12', '#9b59b6', '#1abc9c', '#e67e22', '#34495e'],
+            colors: ['#696cff', '#03c3ec', '#71dd37', '#ffab00', '#ff3e1d', '#8e44ad', '#2ecc71', '#e74c3c', '#3498db', '#f39c12', '#9b59b6', '#1abc9c', '#e67e22', '#34495e', '#27ae60', '#e91e63'],
             legend: {
                 position: 'bottom',
-                labels: {
-                    colors: getChartTextColor()
-                }
+                labels: { colors: getChartTextColor() }
             },
             plotOptions: {
                 pie: {
                     donut: {
                         labels: {
                             show: true,
-                            name: {
-                                color: getChartTextColor()
-                            },
-                            value: {
-                                color: getChartTextColor()
-                            },
+                            name: { color: getChartTextColor() },
+                            value: { color: getChartTextColor() },
                             total: {
                                 show: true,
                                 label: 'Total Surat',
                                 color: getChartTextColor(),
-                                formatter: function () {
-                                    return {{ $totalPersonalLetters }}
-                                }
+                                formatter: function () { return {{ $totalPersonalLetters }} }
                             }
                         }
                     }
@@ -160,103 +131,47 @@
         const letterTypeChart = new ApexCharts(document.querySelector("#letter-type-chart"), letterTypeOptions);
         letterTypeChart.render();
 
-        // Chart untuk trend bulanan
         const monthlyTrendOptions = {
-            chart: {
-                type: 'line',
-                height: 300,
-                toolbar: {
-                    show: false
-                }
-            },
-            series: [{
-                name: 'Surat Dibuat',
-                data: @json($monthlyData)
-            }],
-            stroke: {
-                curve: 'smooth',
-                width: 3
-            },
+            chart: { type: 'line', height: 300, toolbar: { show: false } },
+            series: [{ name: 'Surat Dibuat', data: @json($monthlyData) }],
+            stroke: { curve: 'smooth', width: 3 },
             xaxis: {
                 categories: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Oct', 'Nov', 'Des'],
-                labels: {
-                    style: {
-                        colors: getChartTextColor()
-                    }
-                }
+                labels: { style: { colors: getChartTextColor() } }
             },
-            yaxis: {
-                labels: {
-                    style: {
-                        colors: getChartTextColor()
-                    }
-                }
-            },
+            yaxis: { labels: { style: { colors: getChartTextColor() } } },
             colors: ['#696cff'],
             fill: {
                 type: 'gradient',
-                gradient: {
-                    shadeIntensity: 1,
-                    opacityFrom: 0.7,
-                    opacityTo: 0.3,
-                }
+                gradient: { shadeIntensity: 1, opacityFrom: 0.7, opacityTo: 0.3 }
             }
         }
 
         const monthlyTrendChart = new ApexCharts(document.querySelector("#monthly-trend-chart"), monthlyTrendOptions);
         monthlyTrendChart.render();
 
-        // Update chart colors when theme changes
         const originalSetTheme = window.setTheme;
         window.setTheme = function(theme) {
             originalSetTheme(theme);
-            
-            // Wait for theme to apply, then update charts
             setTimeout(() => {
                 const newColor = getChartTextColor();
-                
-                // Update donut chart
                 letterTypeChart.updateOptions({
-                    legend: {
-                        labels: {
-                            colors: newColor
-                        }
-                    },
+                    legend: { labels: { colors: newColor } },
                     plotOptions: {
                         pie: {
                             donut: {
                                 labels: {
-                                    name: {
-                                        color: newColor
-                                    },
-                                    value: {
-                                        color: newColor
-                                    },
-                                    total: {
-                                        color: newColor
-                                    }
+                                    name: { color: newColor },
+                                    value: { color: newColor },
+                                    total: { color: newColor }
                                 }
                             }
                         }
                     }
                 });
-
-                // Update line chart
                 monthlyTrendChart.updateOptions({
-                    xaxis: {
-                        labels: {
-                            style: {
-                                colors: newColor
-                            }
-                        }
-                    },
-                    yaxis: {
-                        labels: {
-                            style: {
-                                colors: newColor
-                            }
-                        }
-                    }
+                    xaxis: { labels: { style: { colors: newColor } } },
+                    yaxis: { labels: { style: { colors: newColor } } }
                 });
             }, 100);
         };
@@ -285,7 +200,6 @@
 
     <!-- Statistics Cards -->
     <div class="row">
-        <!-- Total Surat -->
         <div class="col-xl-3 col-md-6 mb-4">
             <div class="card">
                 <div class="card-body">
@@ -305,7 +219,6 @@
             </div>
         </div>
 
-        <!-- Surat Bulan Ini -->
         <div class="col-xl-3 col-md-6 mb-4">
             <div class="card">
                 <div class="card-body">
@@ -335,7 +248,6 @@
             </div>
         </div>
 
-        <!-- Surat Hari Ini -->
         <div class="col-xl-3 col-md-6 mb-4">
             <div class="card">
                 <div class="card-body">
@@ -355,14 +267,13 @@
             </div>
         </div>
 
-        <!-- Template Tersedia -->
         <div class="col-xl-3 col-md-6 mb-4">
             <div class="card">
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
                             <span class="d-block mb-1 text-muted">Template</span>
-                            <h3 class="card-title mb-0">14</h3>
+                            <h3 class="card-title mb-0">16</h3>
                         </div>
                         <div class="avatar flex-shrink-0">
                             <span class="avatar-initial rounded bg-label-warning">
@@ -378,12 +289,11 @@
 
     <!-- Charts Row -->
     <div class="row">
-        <!-- Distribusi Jenis Surat -->
         <div class="col-xl-6 mb-4">
             <div class="card">
                 <div class="card-header d-flex justify-content-between align-items-center">
                     <h5 class="card-title mb-0">Grafik Distribusi Jenis Surat</h5>
-<span>Total: {{ $totalPersonalLetters }}</span>
+                    <span>Total: {{ $totalPersonalLetters }}</span>
                 </div>
                 <div class="card-body">
                     <div id="letter-type-chart"></div>
@@ -391,13 +301,11 @@
             </div>
         </div>
 
-        <!-- Trend Bulanan -->
         <div class="col-xl-6 mb-4">
             <div class="card">
                 <div class="card-header d-flex justify-content-between align-items-center">
                     <h5 class="card-title mb-0">Grafik Pembuatan Surat</h5>
-<span>Tahun {{ date('Y') }}</span>
-
+                    <span>Tahun {{ date('Y') }}</span>
                 </div>
                 <div class="card-body">
                     <div id="monthly-trend-chart"></div>
@@ -426,32 +334,29 @@
                             <tbody>
                                 @php
                                     $letterTypes = [
-                                        ['name' => 'Perjanjian Kerjasama', 'count' => $perjanjianCount, 'route' => 'transaction.personal.perjanjian.index'],
-                                        ['name' => 'Surat Dinas', 'count' => $dinasCount, 'route' => 'transaction.personal.surat_dinas.index'],
-                                        ['name' => 'Surat Keterangan', 'count' => $keteranganCount, 'route' => 'transaction.personal.surat_keterangan.index'],
-                                        ['name' => 'Surat Perintah', 'count' => $perintahCount, 'route' => 'transaction.personal.surat_perintah.index'],
-                                        ['name' => 'Surat Kuasa', 'count' => $kuasaCount, 'route' => 'transaction.personal.suratkuasa.index'],
-                                        ['name' => 'Surat Undangan', 'count' => $undanganCount, 'route' => 'transaction.personal.surat_undangan.index'],
-                                        ['name' => 'Surat Panggilan', 'count' => $panggilanCount, 'route' => 'transaction.personal.surat_panggilan.index'],
-                                        ['name' => 'Internal Memo', 'count' => $memoCount, 'route' => 'transaction.personal.memo.index'],
-                                        ['name' => 'Pengumuman', 'count' => $pengumumanCount, 'route' => 'transaction.personal.pengumuman.index'],
-                                        ['name' => 'Notulen', 'count' => $notulenCount, 'route' => 'transaction.personal.notulen.index'],
-                                        ['name' => 'Berita Acara', 'count' => $beritaAcaraCount, 'route' => 'transaction.personal.beritaacara.index'],
-                                        ['name' => 'Formulir Disposisi', 'count' => $disposisiCount, 'route' => 'transaction.personal.suratdisposisi.index'],
-                                        ['name' => 'Surat Keputusan', 'count' => $keputusanCount, 'route' => 'transaction.personal.surat_keputusan.index'],
-                                        ['name' => 'SPO', 'count' => $spoCount, 'route' => 'transaction.personal.spo.index'],
+                                        ['name' => 'Perjanjian Kerjasama',  'count' => $perjanjianCount,         'route' => 'transaction.personal.perjanjian.index'],
+                                        ['name' => 'Surat Dinas',           'count' => $dinasCount,              'route' => 'transaction.personal.surat_dinas.index'],
+                                        ['name' => 'Surat Keterangan',      'count' => $keteranganCount,         'route' => 'transaction.personal.surat_keterangan.index'],
+                                        ['name' => 'Surat Perintah',        'count' => $perintahCount,           'route' => 'transaction.personal.surat_perintah.index'],
+                                        ['name' => 'Surat Kuasa',           'count' => $kuasaCount,              'route' => 'transaction.personal.suratkuasa.index'],
+                                        ['name' => 'Surat Undangan',        'count' => $undanganCount,           'route' => 'transaction.personal.surat_undangan.index'],
+                                        ['name' => 'Surat Panggilan',       'count' => $panggilanCount,          'route' => 'transaction.personal.surat_panggilan.index'],
+                                        ['name' => 'Internal Memo',         'count' => $memoCount,               'route' => 'transaction.personal.memo.index'],
+                                        ['name' => 'Pengumuman',            'count' => $pengumumanCount,         'route' => 'transaction.personal.pengumuman.index'],
+                                        ['name' => 'Notulen',               'count' => $notulenCount,            'route' => 'transaction.personal.notulen.index'],
+                                        ['name' => 'Berita Acara',          'count' => $beritaAcaraCount,        'route' => 'transaction.personal.beritaacara.index'],
+                                        ['name' => 'Formulir Disposisi',    'count' => $disposisiCount,          'route' => 'transaction.personal.suratdisposisi.index'],
+                                        ['name' => 'Surat Keputusan',       'count' => $keputusanCount,          'route' => 'transaction.personal.surat_keputusan.index'],
+                                        ['name' => 'SPO',                   'count' => $spoCount,                'route' => 'transaction.personal.spo.index'],
+                                        ['name' => 'IK (Instruksi Kerja)',  'count' => $ikCount,                 'route' => 'transaction.personal.ik.index'],
+                                        ['name' => 'Proposal Marketing',    'count' => $proposalMarketingCount,  'route' => 'transaction.personal.proposalmarketing.index'],
                                     ];
                                 @endphp
                                 
                                 @foreach($letterTypes as $type)
                                     <tr>
-                                        <td>
-                                            <i class="bx bx-file me-2"></i>{{ $type['name'] }}
-                                        </td>
-                                        <td class="text-center">
-                                            <span>{{ $type['count'] }}</span>
-                                        </td>
-
+                                        <td><i class="bx bx-file me-2"></i>{{ $type['name'] }}</td>
+                                        <td class="text-center">{{ $type['count'] }}</td>
                                         <td class="text-center">
                                             <a href="{{ route($type['route']) }}" class="btn btn-sm btn-outline-primary">
                                                 <i class="bx bx-show"></i> Lihat

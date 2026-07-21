@@ -16,7 +16,7 @@
 @endif
 
 <div class="card mb-4">
-    <form action="{{ route('transaction.personal.surat_perintah.update', $data->id) }}" method="POST">
+    <form action="{{ route('transaction.personal.surat_perintah.update', $data->id) }}" method="POST" id="letterForm">
         @csrf
         @method('PUT')
         <input type="hidden" name="template_type" value="surat_perintah">
@@ -187,6 +187,20 @@
                        value="{{ old('nik_pembuat', $data->nik_pembuat) }}" required>
             </div>
 
+            {{-- Tanda Tangan Pembuat --}}
+            <div class="col-12 mb-3">
+                <label class="form-label">Tanda Tangan</label>
+                <div class="signature-pad-wrapper border rounded p-2" style="max-width: 400px;">
+                    <canvas id="pad_pembuat" class="signature-pad-canvas" style="width:100%; height:150px; touch-action:none; background:#fff;"></canvas>
+                </div>
+                <div class="mt-2">
+                    <button type="button" class="btn btn-sm btn-outline-secondary btn-clear-sign" data-target="pad_pembuat">
+                        <i class="bi bi-eraser"></i> Hapus Tanda Tangan
+                    </button>
+                </div>
+                <input type="hidden" name="ttd_pembuat" id="ttd_pembuat_input" value="{{ old('ttd_pembuat', $data->ttd_pembuat) }}">
+            </div>
+
             {{-- TEMBUSAN --}}
             <div class="col-12 mb-4 mt-3">
                 <h6 class="border-bottom pb-2">
@@ -293,6 +307,7 @@
 </div>
 
 @push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.umd.min.js"></script>
 <script>
 // Copy all JavaScript functions from create view
 const menimbangLabels = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'];
@@ -505,6 +520,86 @@ document.addEventListener('DOMContentLoaded', function() {
     updateRemoveButtons('untuk-row');
     updateRemoveButtons('tembusan-row');
     updateLampiranNumbers();
+
+    // ===== Signature Pad Setup (dengan preload tanda tangan lama) =====
+    const signaturePads = {};
+    const existingSignatures = {
+        pad_pembuat: document.getElementById('ttd_pembuat_input').value
+    };
+
+    function resizeCanvasAndKeepData(canvas, keepData) {
+        const ratio = Math.max(window.devicePixelRatio || 1, 1);
+        const prevData = keepData !== undefined ? keepData : (signaturePads[canvas.id] ? signaturePads[canvas.id].toData() : null);
+        canvas.width = canvas.offsetWidth * ratio;
+        canvas.height = canvas.offsetHeight * ratio;
+        canvas.getContext("2d").scale(ratio, ratio);
+        if (signaturePads[canvas.id]) {
+            signaturePads[canvas.id].clear();
+            if (prevData && prevData.length) {
+                signaturePads[canvas.id].fromData(prevData);
+            }
+        }
+    }
+
+    function loadImageToCanvas(canvasId, dataUrl) {
+        const canvas = document.getElementById(canvasId);
+        const ctx = canvas.getContext('2d');
+        const img = new Image();
+        img.onload = function () {
+            const ratio = Math.max(window.devicePixelRatio || 1, 1);
+            ctx.drawImage(img, 0, 0, canvas.width / ratio, canvas.height / ratio);
+        };
+        img.src = dataUrl;
+    }
+
+    function initSignaturePad(canvasId) {
+        const canvas = document.getElementById(canvasId);
+        const pad = new SignaturePad(canvas, {
+            backgroundColor: 'rgb(255, 255, 255)',
+            penColor: 'rgb(0, 0, 0)'
+        });
+        signaturePads[canvasId] = pad;
+        resizeCanvasAndKeepData(canvas, []);
+
+        if (existingSignatures[canvasId]) {
+            loadImageToCanvas(canvasId, existingSignatures[canvasId]);
+        }
+        return pad;
+    }
+
+    initSignaturePad('pad_pembuat');
+
+    window.addEventListener('resize', function () {
+        Object.keys(signaturePads).forEach(function (id) {
+            resizeCanvasAndKeepData(document.getElementById(id));
+        });
+    });
+
+    document.querySelectorAll('.btn-clear-sign').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            const target = btn.getAttribute('data-target');
+            if (signaturePads[target]) {
+                signaturePads[target].clear();
+                existingSignatures[target] = '';
+            }
+        });
+    });
+
+    document.getElementById('letterForm').addEventListener('submit', function () {
+        function resolveSignature(padId, inputId) {
+            const pad = signaturePads[padId];
+            const input = document.getElementById(inputId);
+            if (!pad.isEmpty()) {
+                input.value = pad.toDataURL('image/png');
+            } else if (existingSignatures[padId]) {
+                input.value = existingSignatures[padId];
+            } else {
+                input.value = '';
+            }
+        }
+
+        resolveSignature('pad_pembuat', 'ttd_pembuat_input');
+    });
 });
 </script>
 @endpush

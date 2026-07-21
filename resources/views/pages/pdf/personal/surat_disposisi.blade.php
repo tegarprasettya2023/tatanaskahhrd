@@ -132,6 +132,18 @@
             margin: 0 auto;
             border: none;
         }
+
+        /* Style untuk lampiran */
+        .lampiran-cell {
+            font-size: 9px;
+        }
+        .lampiran-cell img {
+            max-width: 100%;
+            height: auto;
+        }
+        .lampiran-cell p {
+            margin: 0 0 4px 0;
+        }
     </style>
 </head>
 <body>
@@ -304,6 +316,23 @@
                 <div style="margin-top:4px;white-space:pre-line;font-size:10px;">{{ $letter->instruksi_2 ?? '' }}</div>
             </td>
         </tr>
+
+        @if(!empty(trim(strip_tags($letter->lampiran_kiri ?? ''))) || !empty(trim(strip_tags($letter->lampiran_kanan ?? ''))) || str_contains($letter->lampiran_kiri ?? '', '<img') || str_contains($letter->lampiran_kanan ?? '', '<img'))
+        <tr>
+            <td colspan="2" class="instruction-box lampiran-cell">
+                @if(!empty(trim(strip_tags($letter->lampiran_kiri ?? ''))) || str_contains($letter->lampiran_kiri ?? '', '<img'))
+                    <div style="font-weight:bold; margin-bottom:4px;">Lampiran:</div>
+                    <div>{!! $letter->lampiran_kiri !!}</div>
+                @endif
+            </td>
+            <td colspan="2" class="instruction-box lampiran-cell">
+                @if(!empty(trim(strip_tags($letter->lampiran_kanan ?? ''))) || str_contains($letter->lampiran_kanan ?? '', '<img'))
+                    <div style="font-weight:bold; margin-bottom:4px;">Lampiran:</div>
+                    <div>{!! $letter->lampiran_kanan !!}</div>
+                @endif
+            </td>
+        </tr>
+        @endif
     </table>
 </div>
 

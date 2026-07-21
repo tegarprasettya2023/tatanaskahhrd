@@ -72,10 +72,12 @@ class SuratKuasaController extends Controller
             'nip_pemberi' => 'nullable|string|max:255',
             'jabatan_pemberi' => 'required|string|max:255',
             'alamat_pemberi' => 'nullable|string',
+            'ttd_pemberi' => 'nullable|string',
             'nama_penerima' => 'required|string|max:255',
             'nip_penerima' => 'nullable|string|max:255',
             'jabatan_penerima' => 'required|string|max:255',
             'alamat_penerima' => 'nullable|string',
+            'ttd_penerima' => 'nullable|string',
             'isi' => 'required|string',
         ]);
 
@@ -111,10 +113,12 @@ class SuratKuasaController extends Controller
             'nip_pemberi' => 'nullable|string|max:255',
             'jabatan_pemberi' => 'required|string|max:255',
             'alamat_pemberi' => 'nullable|string',
+            'ttd_pemberi' => 'nullable|string',
             'nama_penerima' => 'required|string|max:255',
             'nip_penerima' => 'nullable|string|max:255',
             'jabatan_penerima' => 'required|string|max:255',
             'alamat_penerima' => 'nullable|string',
+            'ttd_penerima' => 'nullable|string',
             'isi' => 'required|string',
         ]);
 

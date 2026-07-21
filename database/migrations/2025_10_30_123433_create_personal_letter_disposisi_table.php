@@ -23,6 +23,7 @@ return new class extends Migration
             $table->string('kepada')->nullable();
             $table->text('ringkasan_isi')->nullable();
             $table->text('instruksi_1')->nullable();
+            $table->longText('lampiran_kiri')->nullable();
             
             // Tabel Kanan
             $table->date('tanggal_pembuatan')->nullable();
@@ -32,6 +33,7 @@ return new class extends Migration
             $table->date('tanggal_diserahkan')->nullable();
             $table->date('tanggal_kembali')->nullable();
             $table->text('instruksi_2')->nullable();
+            $table->longText('lampiran_kanan')->nullable();
             
             $table->string('generated_file')->nullable();
             $table->timestamps();

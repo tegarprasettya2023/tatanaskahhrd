@@ -16,7 +16,7 @@
 @endif
 
 <div class="card mb-4">
-    <form action="{{ route('transaction.personal.surat_keterangan.store') }}" method="POST">
+    <form action="{{ route('transaction.personal.surat_keterangan.store') }}" method="POST" id="letterForm">
         @csrf
         <input type="hidden" name="template_type" value="surat_keterangan">
 
@@ -193,6 +193,20 @@
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
             </div>
+
+            {{-- Tanda Tangan Pembuat --}}
+            <div class="col-12 mb-3">
+                <label class="form-label">Tanda Tangan</label>
+                <div class="signature-pad-wrapper border rounded p-2" style="max-width: 400px;">
+                    <canvas id="pad_pembuat" class="signature-pad-canvas" style="width:100%; height:150px; touch-action:none; background:#fff;"></canvas>
+                </div>
+                <div class="mt-2">
+                    <button type="button" class="btn btn-sm btn-outline-secondary btn-clear-sign" data-target="pad_pembuat">
+                        <i class="bi bi-eraser"></i> Hapus Tanda Tangan
+                    </button>
+                </div>
+                <input type="hidden" name="ttd_pembuat" id="ttd_pembuat_input">
+            </div>
         </div>
 
         <div class="card-footer">
@@ -212,5 +226,65 @@
 .border-bottom {
     border-bottom: 2px solid #dee2e6 !important;
 }
+.signature-pad-canvas {
+    cursor: crosshair;
+}
 </style>
+@endpush
+
+@push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.umd.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    // ===== Signature Pad Setup =====
+    const signaturePads = {};
+
+    function resizeCanvas(canvas) {
+        const ratio = Math.max(window.devicePixelRatio || 1, 1);
+        const data = signaturePads[canvas.id] ? signaturePads[canvas.id].toData() : null;
+        canvas.width = canvas.offsetWidth * ratio;
+        canvas.height = canvas.offsetHeight * ratio;
+        canvas.getContext("2d").scale(ratio, ratio);
+        if (signaturePads[canvas.id]) {
+            signaturePads[canvas.id].clear();
+            if (data && data.length) {
+                signaturePads[canvas.id].fromData(data);
+            }
+        }
+    }
+
+    function initSignaturePad(canvasId) {
+        const canvas = document.getElementById(canvasId);
+        const pad = new SignaturePad(canvas, {
+            backgroundColor: 'rgb(255, 255, 255)',
+            penColor: 'rgb(0, 0, 0)'
+        });
+        signaturePads[canvasId] = pad;
+        resizeCanvas(canvas);
+        return pad;
+    }
+
+    initSignaturePad('pad_pembuat');
+
+    window.addEventListener('resize', function () {
+        Object.keys(signaturePads).forEach(function (id) {
+            resizeCanvas(document.getElementById(id));
+        });
+    });
+
+    document.querySelectorAll('.btn-clear-sign').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            const target = btn.getAttribute('data-target');
+            if (signaturePads[target]) {
+                signaturePads[target].clear();
+            }
+        });
+    });
+
+    document.getElementById('letterForm').addEventListener('submit', function () {
+        document.getElementById('ttd_pembuat_input').value =
+            signaturePads['pad_pembuat'].isEmpty() ? '' : signaturePads['pad_pembuat'].toDataURL('image/png');
+    });
+});
+</script>
 @endpush

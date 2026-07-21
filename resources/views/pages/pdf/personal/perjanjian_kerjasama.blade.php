@@ -151,6 +151,14 @@
     .signature-space {
         height: 60px;
         margin: 15px 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .signature-space img {
+        height: 55px;
+        max-width: 180px;
+        object-fit: contain;
     }
     .signature-name {
         margin-top: 10px;
@@ -304,14 +312,22 @@
                 <td>
                     <div><span>Pihak I</span></div>
                     <div>{{ $letter->institusi1 ?? 'Institusi Pihak I' }}</div>
-                    <div class="signature-space"></div>
+                    <div class="signature-space">
+                        @if(!empty($letter->ttd_pihak1))
+                            <img src="{{ $letter->ttd_pihak1 }}" alt="Tanda Tangan Pihak I">
+                        @endif
+                    </div>
                     <div class="signature-name">{{ $letter->nama1 ?? 'Nama' }}</div>
                     <div class="signature-position">{{ $letter->jabatan1 ?? 'Nama Jabatan' }}</div>
                 </td>
                 <td>
                     <div><span>Pihak II</span></div>
                     <div>{{ $letter->institusi2 ?? 'Institusi Pihak II' }}</div>
-                    <div class="signature-space"></div>
+                    <div class="signature-space">
+                        @if(!empty($letter->ttd_pihak2))
+                            <img src="{{ $letter->ttd_pihak2 }}" alt="Tanda Tangan Pihak II">
+                        @endif
+                    </div>
                     <div class="signature-name">{{ $letter->nama2 ?? 'Nama' }}</div>
                     <div class="signature-position">{{ $letter->jabatan2 ?? 'Nama Jabatan' }}</div>
                 </td>

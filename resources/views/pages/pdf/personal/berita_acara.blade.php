@@ -124,6 +124,12 @@
             height: 60px; /* bisa sesuaikan lagi jika perlu */
         }
 
+        .sig-space img {
+            height: 55px;
+            max-width: 180px;
+            object-fit: contain;
+        }
+
         .sig-name {
             font-weight: normal;
             margin-top: 4px;
@@ -222,8 +228,7 @@
     </div>
 
     <div class="paragraph">
-        1. <span>{{ $letter->nama_pihak_pertama ?? '…..(nama pejabat)' }}</span>({{ $letter->nip_pihak_pertama ?? 'NIP' }} dan {{ $letter->jabatan_pihak_pertama ?? 'jabatan' }}), selanjutnya disebut <span>PIHAK PERTAMA</span>
-    </div>
+1. <span>{{ $letter->nama_pihak_pertama ?? '…..(nama pejabat)' }}</span>, {{ $letter->nip_pihak_pertama ?? 'NIP' }} dan {{ $letter->jabatan_pihak_pertama ?? 'jabatan' }}, selanjutnya disebut <span>PIHAK PERTAMA</span>    </div>
 
     <div class="paragraph">
         dan
@@ -251,28 +256,30 @@
         Berita acara ini dibuat dengan sesungguhnya berdasarkan {{ $letter->dibuat_berdasarkan ?? '………………………….............................' }}
     </div>
 
-    <!--
-      Perubahan kecil pada inline style "Dibuat di ..." supaya start-nya
-      berada pada posisi yang sama dengan awal kolom PIHAK PERTAMA (kolom kanan).
-      Ini hanya menggeser posisi teks, bukan mengubah struktur tanda tangan.
-    -->
     <div style="margin: 100px 0 10px 0; margin-left: 569px; text-align: left;">
         Dibuat di {{ $letter->tempat_ttd ?? '………….' }},
     </div>
 
     {{-- Tanda Tangan Pihak Pertama & Kedua --}} 
-    <!-- (HTML tanda-tangan tetap persis seperti aslinya; cuma CSS di atas yang atur penjajaran) -->
     <table class="signature-table" style="margin-top: 10px;">
         <tr>
             <td class="sig-left" style="text-align: left;">
                 <div>PIHAK KEDUA</div>
-                <div class="sig-space"></div> {{-- lebih panjang agar turun ke bawah --}}
+                <div class="sig-space">
+                    @if(!empty($letter->ttd_pihak_kedua))
+                        <img src="{{ $letter->ttd_pihak_kedua }}" alt="Tanda Tangan Pihak Kedua">
+                    @endif
+                </div>
                 <div class="sig-name">{{ $letter->pihak_kedua ?? 'Nama Lengkap' }}</div>
                 <div class="sig-nik">{{ $letter->nik_pihak_kedua ? 'NIK. ' . $letter->nik_pihak_kedua : 'NIKepegawaian' }}</div>
             </td>
             <td class="sig-right" style="text-align: right;">
                 <div>PIHAK PERTAMA</div>
-                <div class="sig-space"></div> {{-- sama panjang agar sejajar --}}
+                <div class="sig-space">
+                    @if(!empty($letter->ttd_pihak_pertama))
+                        <img src="{{ $letter->ttd_pihak_pertama }}" alt="Tanda Tangan Pihak Pertama">
+                    @endif
+                </div>
                 <div class="sig-name">{{ $letter->nama_pihak_pertama ?? 'Nama Lengkap' }}</div>
                 <div class="sig-nik">{{ $letter->nip_pihak_pertama ? 'NIK. ' . $letter->nip_pihak_pertama : 'NIKepegawaian' }}</div>
             </td>
@@ -283,7 +290,11 @@
     <div class="center-signature" style="position: absolute; bottom: 40px; left: 0; right: 0; text-align: center;">
         <div class="sig-title">Mengetahui/Mengesahkan</div>
         <div class="sig-position">{{ $letter->jabatan_mengetahui ?? 'Nama Jabatan' }}</div>
-        <div style="height: 70px;"></div>
+        <div class="sig-space" style="height: 70px; display: flex; align-items: center; justify-content: center;">
+            @if(!empty($letter->ttd_mengetahui))
+                <img src="{{ $letter->ttd_mengetahui }}" alt="Tanda Tangan Mengetahui">
+            @endif
+        </div>
         <div class="sig-name">{{ $letter->nama_mengetahui ?? 'Nama Lengkap' }}</div>
         <div class="sig-nik">{{ $letter->nik_mengetahui ? 'NIK. ' . $letter->nik_mengetahui : 'NIKepegawaian' }}</div>
     </div>

@@ -18,13 +18,15 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         // Admin
-        User::create([
-            'name' => 'Administrator',
-            'email' => 'admin@gmail.com',
-            'phone' => '081234567890',
-            'password' => Hash::make('adminhrd'),
-            'role' => Role::ADMIN->status(),
-        ]);
+      User::updateOrCreate(
+    ['email' => 'admin@gmail.com'],
+    [
+        'name' => 'Administrator',
+        'phone' => '081234567890',
+        'password' => Hash::make('1234'),
+        'role' => Role::ADMIN->status(),
+    ]
+);
 
         // direkktur
         // User::create([

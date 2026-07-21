@@ -114,6 +114,15 @@
         
         .signature-space {
             height: 60px; /* ruang tanda tangan */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .signature-space img {
+            height: 55px;
+            max-width: 180px;
+            object-fit: contain;
         }
     </style>
 </head>
@@ -229,7 +238,11 @@
         {{ $letter->letter_date ? \Carbon\Carbon::parse($letter->letter_date)->translatedFormat('d F Y') : '..................' }}
     </div>
     <div>{{ $letter->jabatan_pembuat ?? 'Jabatan Pembuat Keterangan' }}</div>
-    <div class="signature-space"></div>
+    <div class="signature-space">
+        @if(!empty($letter->ttd_pembuat))
+            <img src="{{ $letter->ttd_pembuat }}" alt="Tanda Tangan">
+        @endif
+    </div>
     <div class="signature-name">{{ $letter->nama_pembuat ?? 'Nama Pejabat' }}</div>
     <div>NIK. {{ $letter->nik_pembuat ?? '.................' }}</div>
 </div>

@@ -16,8 +16,10 @@ return new class extends Migration
             $table->string('nama_pihak_pertama')->nullable();
             $table->string('nip_pihak_pertama')->nullable();
             $table->string('jabatan_pihak_pertama')->nullable();
+            $table->longText('ttd_pihak_pertama')->nullable();
             $table->string('pihak_kedua')->nullable();
             $table->string('nik_pihak_kedua')->nullable();
+            $table->longText('ttd_pihak_kedua')->nullable();
             $table->text('telah_melaksanakan')->nullable();
             $table->json('kegiatan')->nullable(); 
             $table->text('dibuat_berdasarkan')->nullable();
@@ -26,6 +28,7 @@ return new class extends Migration
             $table->string('nama_mengetahui')->nullable();
             $table->string('jabatan_mengetahui')->nullable();
             $table->string('nik_mengetahui')->nullable();
+            $table->longText('ttd_mengetahui')->nullable();
             $table->string('generated_file')->nullable();
             $table->timestamps();
         });

@@ -17,6 +17,9 @@ use App\Http\Controllers\PersonalLetter\SuratKeputusanController;
 use App\Http\Controllers\PersonalLetter\SuratInstruksiKerjaController;
 use App\Http\Controllers\PersonalLetter\SuratSpoController;
 use App\Http\Controllers\PersonalLetter\SuratPanggilanController;
+use App\Http\Controllers\PersonalLetter\ProposalMarketingController;
+use App\Http\Controllers\PersonalLetter\ProposalMcuController;
+
 
 Route::middleware(['auth'])->group(function () {
     Route::get('/', [\App\Http\Controllers\PageController::class, 'index'])->name('home');
@@ -223,6 +226,42 @@ Route::put('profile/password', [\App\Http\Controllers\PageController::class, 'pa
         Route::delete('spo/{id}', [SuratSpoController::class, 'destroy'])->name('spo.destroy');
         Route::get('spo/{id}/preview', [SuratSpoController::class, 'preview'])->name('spo.preview');
         Route::get('spo/{id}/download', [SuratSpoController::class, 'download'])->name('spo.download');
+
+        // ==================== IK (INSTRUKSI KERJA) ====================
+        Route::get('ik', [SuratInstruksiKerjaController::class, 'index'])->name('ik.index');
+        Route::get('ik/create', [SuratInstruksiKerjaController::class, 'create'])->name('ik.create');
+        Route::post('ik', [SuratInstruksiKerjaController::class, 'store'])->name('ik.store');
+        Route::get('ik/{id}', [SuratInstruksiKerjaController::class, 'show'])->name('ik.show');
+        Route::get('ik/{id}/edit', [SuratInstruksiKerjaController::class, 'edit'])->name('ik.edit');
+        Route::put('ik/{id}', [SuratInstruksiKerjaController::class, 'update'])->name('ik.update');
+        Route::delete('ik/{id}', [SuratInstruksiKerjaController::class, 'destroy'])->name('ik.destroy');
+        Route::get('ik/{id}/preview', [SuratInstruksiKerjaController::class, 'preview'])->name('ik.preview');
+        Route::get('ik/{id}/download', [SuratInstruksiKerjaController::class, 'download'])->name('ik.download');
+
+        // ==================== PROPOSAL MARKETING ====================
+        Route::get('proposalmarketing', [ProposalMarketingController::class, 'index'])->name('proposalmarketing.index');
+        Route::get('proposalmarketing/create', [ProposalMarketingController::class, 'create'])->name('proposalmarketing.create');
+        Route::post('proposalmarketing', [ProposalMarketingController::class, 'store'])->name('proposalmarketing.store');
+        Route::get('proposalmarketing/{id}', [ProposalMarketingController::class, 'show'])->name('proposalmarketing.show');
+        Route::get('proposalmarketing/{id}/edit', [ProposalMarketingController::class, 'edit'])->name('proposalmarketing.edit');
+        Route::put('proposalmarketing/{id}', [ProposalMarketingController::class, 'update'])->name('proposalmarketing.update');
+        Route::delete('proposalmarketing/{id}', [ProposalMarketingController::class, 'destroy'])->name('proposalmarketing.destroy');
+        Route::get('proposalmarketing/{id}/preview', [ProposalMarketingController::class, 'preview'])->name('proposalmarketing.preview');
+        Route::get('proposalmarketing/{id}/download', [ProposalMarketingController::class, 'download'])->name('proposalmarketing.download');
+
+                // ==================== MCU ====================
+// ==================== MCU ====================
+Route::prefix('proposalmcu')->name('proposalmcu.')->group(function () {
+    Route::get('/',            [ProposalMcuController::class, 'index'])->name('index');
+    Route::get('/create',      [ProposalMcuController::class, 'create'])->name('create');
+    Route::post('/',           [ProposalMcuController::class, 'store'])->name('store');
+    Route::get('/{id}',        [ProposalMcuController::class, 'show'])->name('show');
+    Route::get('/{id}/edit',   [ProposalMcuController::class, 'edit'])->name('edit');
+    Route::put('/{id}',        [ProposalMcuController::class, 'update'])->name('update');
+    Route::delete('/{id}',     [ProposalMcuController::class, 'destroy'])->name('destroy');
+    Route::get('/{id}/preview',  [ProposalMcuController::class, 'preview'])->name('preview');
+    Route::get('/{id}/download', [ProposalMcuController::class, 'download'])->name('download');
+});
     });
 
     Route::get('/test-image', function() {

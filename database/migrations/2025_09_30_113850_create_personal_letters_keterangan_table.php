@@ -32,6 +32,7 @@ return new class extends Migration
             // Penandatangan
             $table->string('jabatan_pembuat');
             $table->string('nama_pembuat');
+            $table->longText('ttd_pembuat')->nullable();
             $table->string('nik_pembuat');
             
             $table->string('generated_file')->nullable();

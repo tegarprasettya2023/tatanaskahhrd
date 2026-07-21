@@ -31,6 +31,7 @@ class PersonalLetterUndangan extends Model
         'tanggal_ttd',     
         'jabatan_pembuat',
         'nama_pembuat',
+        'ttd_pembuat',
         'tembusan_1',
         'tembusan_2',
         'daftar_undangan',

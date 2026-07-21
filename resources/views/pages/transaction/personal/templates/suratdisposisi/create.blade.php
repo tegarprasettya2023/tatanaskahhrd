@@ -8,6 +8,8 @@
         @csrf
         <input type="hidden" name="template_type" value="suratdisposisi">
         <input type="hidden" name="signature" id="signatureInput">
+        <input type="hidden" name="lampiran_kiri" id="lampiranKiriInput">
+        <input type="hidden" name="lampiran_kanan" id="lampiranKananInput">
 
         <div class="card-header">
             <h5>Buat Formulir Disposisi</h5>
@@ -54,7 +56,7 @@
 
             {{-- Tabel Kiri --}}
             <div class="col-12 mb-4 mt-3">
-                <h6 class="border-bottom pb-2">Informasi Pembuat (Tabel Kiri)</h6>
+                <h6 class="border-bottom pb-2">Catatan Pembuat(Tabel Kiri)</h6>
             </div>
 
             <div class="col-md-6 mb-3">
@@ -85,6 +87,13 @@
             <div class="col-12 mb-3">
                 <label for="instruksi_1" class="form-label">Instruksi (Tabel Kiri)</label>
                 <textarea class="form-control" id="instruksi_1" name="instruksi_1" rows="3">{{ old('instruksi_1') }}</textarea>
+            </div>
+
+            {{-- Lampiran Tabel Kiri --}}
+            <div class="col-12 mb-3">
+                <label class="form-label">Lampiran (Tabel Kiri) <small class="text-muted">(Opsional)</small></label>
+                <div id="editor-lampiran-kiri" class="rich-editor"></div>
+                <small class="text-muted">Bisa berisi teks terformat dan gambar (maks 2MB per gambar: jpg, jpeg, png, gif).</small>
             </div>
 
             {{-- Tabel Kanan --}}
@@ -139,8 +148,15 @@
             </div>
 
             <div class="col-12 mb-3">
-                <label for="instruksi_2" class="form-label">Instruksi (Tabel Kanan)</label>
+                <label for="instruksi_2" class="form-label">Responden (Tabel Kanan)</label>
                 <textarea class="form-control" id="instruksi_2" name="instruksi_2" rows="3">{{ old('instruksi_2') }}</textarea>
+            </div>
+
+            {{-- Lampiran Tabel Kanan --}}
+            <div class="col-12 mb-3">
+                <label class="form-label">Lampiran (Tabel Kanan) <small class="text-muted">(Opsional)</small></label>
+                <div id="editor-lampiran-kanan" class="rich-editor"></div>
+                <small class="text-muted">Bisa berisi teks terformat dan gambar (maks 2MB per gambar: jpg, jpeg, png, gif).</small>
             </div>
         </div>
 
@@ -157,6 +173,7 @@
 @endsection
 
 @push('style')
+<link href="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.snow.css" rel="stylesheet">
 <style>
 .border-bottom {
     border-bottom: 2px solid #dee2e6 !important;
@@ -177,11 +194,26 @@
     cursor: crosshair;
     touch-action: none;
 }
+
+.rich-editor {
+    background-color: #fff;
+    min-height: 200px;
+}
+
+.rich-editor .ql-editor {
+    min-height: 180px;
+}
+
+.rich-editor .ql-editor img {
+    max-width: 100%;
+    height: auto;
+}
 </style>
 @endpush
 
 @push('scripts')
 <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.js"></script>
 <script>
 let signaturePad;
 
@@ -203,18 +235,96 @@ document.addEventListener('DOMContentLoaded', function() {
 
     window.addEventListener("resize", resizeCanvas);
     resizeCanvas();
+
+    // ===== Rich Text Editor (Quill) untuk Lampiran =====
+    const MAX_IMAGE_SIZE = 2 * 1024 * 1024; // 2MB
+    const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif'];
+
+    const toolbarOptions = [
+        [{ 'header': [1, 2, 3, false] }],
+        ['bold', 'italic', 'underline', 'strike'],
+        [{ 'color': [] }, { 'background': [] }],
+        [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+        [{ 'align': [] }],
+        ['link', 'image'],
+        ['clean']
+    ];
+
+    function imageHandlerFor(quillInstance) {
+        return function () {
+            const input = document.createElement('input');
+            input.setAttribute('type', 'file');
+            input.setAttribute('accept', 'image/jpeg,image/jpg,image/png,image/gif');
+            input.click();
+
+            input.onchange = function () {
+                const file = input.files[0];
+                if (!file) return;
+
+                if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
+                    alert('Format gambar tidak didukung. Gunakan JPG, JPEG, PNG, atau GIF.');
+                    return;
+                }
+
+                if (file.size > MAX_IMAGE_SIZE) {
+                    alert('Ukuran gambar maksimal 2MB.');
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const range = quillInstance.getSelection(true);
+                    quillInstance.insertEmbed(range.index, 'image', e.target.result, 'user');
+                    quillInstance.setSelection(range.index + 1);
+                };
+                reader.readAsDataURL(file);
+            };
+        };
+    }
+
+    const quillKiri = new Quill('#editor-lampiran-kiri', {
+        theme: 'snow',
+        modules: {
+            toolbar: {
+                container: toolbarOptions,
+                handlers: {}
+            }
+        }
+    });
+    quillKiri.getModule('toolbar').addHandler('image', imageHandlerFor(quillKiri));
+
+    const quillKanan = new Quill('#editor-lampiran-kanan', {
+        theme: 'snow',
+        modules: {
+            toolbar: {
+                container: toolbarOptions,
+                handlers: {}
+            }
+        }
+    });
+    quillKanan.getModule('toolbar').addHandler('image', imageHandlerFor(quillKanan));
+
+    document.getElementById('formDisposisi').addEventListener('submit', function () {
+        // Signature
+        if (!signaturePad.isEmpty()) {
+            document.getElementById('signatureInput').value = signaturePad.toDataURL();
+        }
+
+        // Lampiran kiri & kanan (kosongkan jika editor benar-benar kosong)
+        const kiriHtml = quillKiri.root.innerHTML;
+        const kananHtml = quillKanan.root.innerHTML;
+
+        document.getElementById('lampiranKiriInput').value = 
+            (quillKiri.getText().trim() === '' && !kiriHtml.includes('<img')) ? '' : kiriHtml;
+
+        document.getElementById('lampiranKananInput').value = 
+            (quillKanan.getText().trim() === '' && !kananHtml.includes('<img')) ? '' : kananHtml;
+    });
 });
 
 function clearSignature() {
     signaturePad.clear();
 }
-
-// Submit form
-document.getElementById('formDisposisi').addEventListener('submit', function(e) {
-    if (!signaturePad.isEmpty()) {
-        document.getElementById('signatureInput').value = signaturePad.toDataURL();
-    }
-});
 
 function addDiteruskan() {
     const container = document.getElementById('diteruskan-container');

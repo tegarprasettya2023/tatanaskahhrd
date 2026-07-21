@@ -19,12 +19,14 @@ return new class extends Migration {
             $table->string('nip_pemberi')->nullable();
             $table->string('jabatan_pemberi')->nullable();
             $table->string('alamat_pemberi')->nullable();
+            $table->longText('ttd_pemberi')->nullable();
 
             // Penerima
             $table->string('nama_penerima')->nullable();
             $table->string('nip_penerima')->nullable();
             $table->string('jabatan_penerima')->nullable();
             $table->string('alamat_penerima')->nullable();
+            $table->longText('ttd_penerima')->nullable();
 
             $table->text('isi')->nullable();
 

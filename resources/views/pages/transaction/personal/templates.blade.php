@@ -300,6 +300,72 @@
         </div>
     </div>
 </div>
+
+<!-- Template IK (Instruksi Kerja) -->
+<div class="col-md-6 col-lg-4 mb-4">
+    <div class="card h-100 border-success">
+        <div class="card-body text-center">
+            <div class="mb-3">
+                <i class="bi bi-journal-check fs-1 text-success"></i>
+            </div>
+            <h5 class="card-title">Instruksi Kerja (IK)</h5>
+            <ul class="list-unstyled text-start small">
+                <li><i class="bi bi-check-circle text-success"></i> Header &amp; Footer Otomatis</li>
+                <li><i class="bi bi-check-circle text-success"></i> Tabel Metode / Sampel / Reagen</li>
+                <li><i class="bi bi-check-circle text-success"></i> Tabel Bahan Kontrol / Kalibrator</li>
+                <li><i class="bi bi-check-circle text-success"></i> Sub-prosedur 5.1 – 5.11</li>
+            </ul>
+            <a href="{{ route('transaction.personal.ik.create') }}"
+               class="btn btn-primary">
+               <i class="bi bi-plus-circle"></i> Buat IK
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Template Proposal Marketing -->
+<div class="col-md-6 col-lg-4 mb-4">
+    <div class="card h-100 border-danger">
+        <div class="card-body text-center">
+            <div class="mb-3">
+                <i class="bi bi-file-earmark-medical fs-1 text-danger"></i>
+            </div>
+            <h5 class="card-title">Proposal Marketing CSR</h5>
+            <ul class="list-unstyled text-start small">
+                <li><i class="bi bi-check-circle text-success"></i> Header & Footer Otomatis</li>
+                <li><i class="bi bi-check-circle text-success"></i> Rich Text Editor (Bold, List, dll)</li>
+                <li><i class="bi bi-check-circle text-success"></i> Tabel Definisi & Paket (Merge Cell)</li>
+                <li><i class="bi bi-check-circle text-success"></i> Tanda Tangan Digital</li>
+            </ul>
+            <a href="{{ route('transaction.personal.proposalmarketing.create') }}"
+               class="btn btn-danger">
+               <i class="bi bi-plus-circle"></i> Buat Proposal
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Template Proposal Marketing MCU -->
+<div class="col-md-6 col-lg-4 mb-4">
+    <div class="card h-100 border-info">
+        <div class="card-body text-center">
+            <div class="mb-3">
+                <i class="bi bi-file-earmark-medical fs-1 text-info"></i>
+            </div>
+            <h5 class="card-title">Proposal Marketing MCU</h5>
+            <ul class="list-unstyled text-start small">
+                <li><i class="bi bi-check-circle text-success"></i> Header & Footer Otomatis</li>
+                <li><i class="bi bi-check-circle text-success"></i> Isi Surat & Lampiran Definisi Baku (Bisa Diedit)</li>
+                <li><i class="bi bi-check-circle text-success"></i> Tanda Tangan Digital</li>
+            </ul>
+            <a href="{{ route('transaction.personal.proposalmcu.create') }}"
+               class="btn btn-info">
+               <i class="bi bi-plus-circle"></i> Buat Proposal
+            </a>
+        </div>
+    </div>
+</div>
+ 
     </div>
     </div>
 

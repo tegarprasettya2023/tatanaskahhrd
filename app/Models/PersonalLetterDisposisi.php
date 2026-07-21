@@ -25,6 +25,7 @@ class PersonalLetterDisposisi extends Model
         'kepada',
         'ringkasan_isi',
         'instruksi_1',
+        'lampiran_kiri',
         'tanggal_pembuatan',
         'no_agenda',
         'signature', // Ganti dari 'paraf' ke 'signature'
@@ -32,6 +33,7 @@ class PersonalLetterDisposisi extends Model
         'tanggal_diserahkan',
         'tanggal_kembali',
         'instruksi_2',
+        'lampiran_kanan',
         'generated_file',
     ];
 
