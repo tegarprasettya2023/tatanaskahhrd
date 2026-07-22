@@ -68,12 +68,14 @@
                 <h6 class="border-bottom pb-2">Pihak Pertama</h6>
             </div>
 
-            <div class="col-md-4 mb-3">
+            <div class="col-md-4 mb-3 position-relative">
                 <label for="nama_pihak_pertama" class="form-label">Nama Pihak Pertama <span class="text-danger">*</span></label>
                 <input type="text" class="form-control @error('nama_pihak_pertama') is-invalid @enderror" 
-                       id="nama_pihak_pertama" name="nama_pihak_pertama" 
-                       placeholder="Nama Lengkap" 
+                       id="nama_pihak_pertama" name="nama_pihak_pertama" autocomplete="off"
+                       placeholder="Ketik nama untuk mencari akun user..." 
                        value="{{ old('nama_pihak_pertama') }}" required>
+                <input type="hidden" name="pihak_pertama_user_id" id="pihak_pertama_user_id" value="{{ old('pihak_pertama_user_id') }}">
+                <div id="hasil_pihak_pertama" class="list-group position-absolute w-100" style="z-index:1050; max-height:200px; overflow-y:auto;"></div>
                 @error('nama_pihak_pertama')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
@@ -104,6 +106,12 @@
             {{-- Tanda Tangan Pihak Pertama --}}
             <div class="col-12 mb-3">
                 <label class="form-label">Tanda Tangan Pihak Pertama</label>
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" id="pakai_ttd_tersimpan_pertama">
+                    <label class="form-check-label" for="pakai_ttd_tersimpan_pertama">
+                        Gunakan tanda tangan tersimpan (jika pernah membuat surat sebelumnya)
+                    </label>
+                </div>
                 <div class="signature-pad-wrapper border rounded p-2" style="max-width: 400px;">
                     <canvas id="pad_pihak_pertama" class="signature-pad-canvas" style="width:100%; height:150px; touch-action:none; background:#fff;"></canvas>
                 </div>
@@ -120,12 +128,14 @@
                 <h6 class="border-bottom pb-2">Pihak Kedua</h6>
             </div>
 
-            <div class="col-md-12 mb-3">
+            <div class="col-md-12 mb-3 position-relative">
                 <label for="pihak_kedua" class="form-label">Nama Pihak Kedua <span class="text-danger">*</span></label>
                 <input type="text" class="form-control @error('pihak_kedua') is-invalid @enderror" 
-                       id="pihak_kedua" name="pihak_kedua" 
-                       placeholder="Nama Pihak Kedua" 
+                       id="pihak_kedua" name="pihak_kedua" autocomplete="off"
+                       placeholder="Ketik nama untuk mencari akun user..." 
                        value="{{ old('pihak_kedua') }}" required>
+                <input type="hidden" name="pihak_kedua_user_id" id="pihak_kedua_user_id" value="{{ old('pihak_kedua_user_id') }}">
+                <div id="hasil_pihak_kedua" class="list-group position-absolute w-100" style="z-index:1050; max-height:200px; overflow-y:auto;"></div>
                 @error('pihak_kedua')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
@@ -145,6 +155,12 @@
             {{-- Tanda Tangan Pihak Kedua --}}
             <div class="col-12 mb-3">
                 <label class="form-label">Tanda Tangan Pihak Kedua</label>
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" id="pakai_ttd_tersimpan_kedua">
+                    <label class="form-check-label" for="pakai_ttd_tersimpan_kedua">
+                        Gunakan tanda tangan tersimpan (jika pernah membuat surat sebelumnya)
+                    </label>
+                </div>
                 <div class="signature-pad-wrapper border rounded p-2" style="max-width: 400px;">
                     <canvas id="pad_pihak_kedua" class="signature-pad-canvas" style="width:100%; height:150px; touch-action:none; background:#fff;"></canvas>
                 </div>
@@ -256,17 +272,19 @@
                 @enderror
             </div>
 
-            {{-- Mengetahui/Mengesahkan --}}
-            <div class="col-12 mb-3">
-                <label for="nama_mengetahui" class="form-label">Mengetahui/Mengesahkan - Nama <span class="text-danger">*</span></label>
-                <input type="text" class="form-control @error('nama_mengetahui') is-invalid @enderror" 
-                       id="nama_mengetahui" name="nama_mengetahui" 
-                       placeholder="Nama Lengkap" 
-                       value="{{ old('nama_mengetahui') }}" required>
-                @error('nama_mengetahui')
-                    <div class="invalid-feedback">{{ $message }}</div>
-                @enderror
-            </div>
+{{-- Mengetahui/Mengesahkan --}}
+<div class="col-12 mb-3 position-relative">
+    <label for="nama_mengetahui" class="form-label">Mengetahui/Mengesahkan - Nama <span class="text-danger">*</span></label>
+    <input type="text" class="form-control @error('nama_mengetahui') is-invalid @enderror" 
+           id="nama_mengetahui" name="nama_mengetahui" autocomplete="off"
+           placeholder="Ketik nama untuk mencari akun user..." 
+           value="{{ old('nama_mengetahui') }}" required>
+    <input type="hidden" name="mengetahui_user_id" id="mengetahui_user_id" value="{{ old('mengetahui_user_id') }}">
+    <div id="hasil_mengetahui" class="list-group position-absolute w-100" style="z-index:1050; max-height:200px; overflow-y:auto;"></div>
+    @error('nama_mengetahui')
+        <div class="invalid-feedback">{{ $message }}</div>
+    @enderror
+</div>
 
             <div class="col-md-6 mb-3">
                 <label for="jabatan_mengetahui" class="form-label">Jabatan <span class="text-danger">*</span></label>
@@ -330,6 +348,46 @@
 .signature-pad-canvas {
     cursor: crosshair;
 }
+
+/* ⬇️ TAMBAHKAN DI SINI, MASIH DI DALAM TAG <style> YANG SAMA ⬇️ */
+#hasil_pihak_pertama,
+#hasil_pihak_kedua,
+#hasil_mengetahui {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+#hasil_pihak_pertama .list-group-item,
+#hasil_pihak_kedua .list-group-item,
+#hasil_mengetahui .list-group-item {
+    background-color: #ffffff !important;
+    color: #1a1a1a !important;
+    border-color: #dee2e6 !important;
+}
+
+#hasil_pihak_pertama .list-group-item small,
+#hasil_pihak_kedua .list-group-item small,
+#hasil_mengetahui .list-group-item small {
+    color: #6c757d !important;
+}
+
+#hasil_pihak_pertama .list-group-item:hover,
+#hasil_pihak_pertama .list-group-item:focus,
+#hasil_pihak_kedua .list-group-item:hover,
+#hasil_pihak_kedua .list-group-item:focus,
+#hasil_mengetahui .list-group-item:hover,
+#hasil_mengetahui .list-group-item:focus {
+    background-color: #696cff !important;
+    color: #ffffff !important;
+}
+
+#hasil_pihak_pertama .list-group-item:hover small,
+#hasil_pihak_kedua .list-group-item:hover small,
+#hasil_mengetahui .list-group-item:hover small {
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+/* ⬆️ SAMPAI SINI ⬆️ */
 </style>
 @endpush
 
@@ -452,6 +510,114 @@ document.addEventListener("DOMContentLoaded", function () {
         document.getElementById('ttd_mengetahui_input').value =
             signaturePads['pad_mengetahui'].isEmpty() ? '' : signaturePads['pad_mengetahui'].toDataURL('image/png');
     });
+
+    // ============ AUTOCOMPLETE PIHAK PERTAMA & KEDUA ============
+    function setupPihakSearch(inputId, hiddenIdField, resultBoxId, onSelect) {
+        const input = document.getElementById(inputId);
+        const box = document.getElementById(resultBoxId);
+        let timer = null;
+
+        input.addEventListener('input', function () {
+            const q = this.value.trim();
+            clearTimeout(timer);
+            document.getElementById(hiddenIdField).value = '';
+
+            if (q.length < 2) {
+                box.innerHTML = '';
+                return;
+            }
+
+            timer = setTimeout(() => {
+                fetch(`{{ route('user.users.search') }}?q=${encodeURIComponent(q)}`)
+                    .then(res => res.json())
+                    .then(data => {
+                        if (!data.length) {
+                            box.innerHTML = '<div class="list-group-item text-muted small">Tidak ditemukan</div>';
+                            return;
+                        }
+                        box.innerHTML = data.map(u => `
+                            <button type="button" class="list-group-item list-group-item-action" data-user='${JSON.stringify(u)}'>
+                                ${u.name}
+                                <small class="d-block text-muted">${u.jabatan ?? '-'} &middot; ${u.departemen ?? '-'}</small>
+                            </button>
+                        `).join('');
+                    });
+            }, 300);
+        });
+
+        box.addEventListener('click', function (e) {
+            const btn = e.target.closest('button[data-user]');
+            if (!btn) return;
+            const u = JSON.parse(btn.dataset.user);
+            onSelect(u);
+            box.innerHTML = '';
+        });
+
+        document.addEventListener('click', function (e) {
+            if (!e.target.closest('#' + inputId) && !e.target.closest('#' + resultBoxId)) {
+                box.innerHTML = '';
+            }
+        });
+    }
+
+    setupPihakSearch('nama_pihak_pertama', 'pihak_pertama_user_id', 'hasil_pihak_pertama', function (u) {
+        document.getElementById('nama_pihak_pertama').value = u.name;
+        document.getElementById('pihak_pertama_user_id').value = u.id;
+        document.getElementById('nip_pihak_pertama').value = u.nik ?? '';
+        document.getElementById('jabatan_pihak_pertama').value = u.jabatan ?? '';
+    });
+
+    setupPihakSearch('pihak_kedua', 'pihak_kedua_user_id', 'hasil_pihak_kedua', function (u) {
+        document.getElementById('pihak_kedua').value = u.name;
+        document.getElementById('pihak_kedua_user_id').value = u.id;
+        document.getElementById('nik_pihak_kedua').value = u.nik ?? '';
+    });
+setupPihakSearch('nama_mengetahui', 'mengetahui_user_id', 'hasil_mengetahui', function (u) {
+        document.getElementById('nama_mengetahui').value = u.name;
+        document.getElementById('mengetahui_user_id').value = u.id;
+        document.getElementById('jabatan_mengetahui').value = u.jabatan ?? '';
+        document.getElementById('nik_mengetahui').value = u.nik ?? '';
+    });
+    // ============ PAKAI TTD TERSIMPAN ============
+    function setupTtdTersimpan(checkboxId, hiddenUserIdField, canvasId) {
+        document.getElementById(checkboxId).addEventListener('change', function () {
+            const userId = document.getElementById(hiddenUserIdField).value;
+            const checkbox = this;
+
+            if (!checkbox.checked) {
+                signaturePads[canvasId].clear();
+                return;
+            }
+
+            if (!userId) {
+                Toast.fire({ icon: 'warning', title: 'Pilih dulu nama dari hasil pencarian di atas.' });
+                checkbox.checked = false;
+                return;
+            }
+
+            fetch(`{{ route('user.users.signature') }}?user_id=${userId}`)
+                .then(res => res.json())
+                .then(data => {
+                    if (data.ttd) {
+                        const canvas = document.getElementById(canvasId);
+                        const img = new Image();
+                        img.onload = function () {
+                            const ctx = canvas.getContext('2d');
+                            const ratio = Math.max(window.devicePixelRatio || 1, 1);
+                            signaturePads[canvasId].clear();
+                            ctx.drawImage(img, 0, 0, canvas.width / ratio, canvas.height / ratio);
+                        };
+                        img.src = data.ttd;
+                    } else {
+                        Toast.fire({ icon: 'info', title: 'Belum ada tanda tangan tersimpan untuk user ini.' });
+                        checkbox.checked = false;
+                    }
+                });
+        });
+    }
+
+    setupTtdTersimpan('pakai_ttd_tersimpan_pertama', 'pihak_pertama_user_id', 'pad_pihak_pertama');
+    setupTtdTersimpan('pakai_ttd_tersimpan_kedua', 'pihak_kedua_user_id', 'pad_pihak_kedua');
 });
 </script>
 @endpush

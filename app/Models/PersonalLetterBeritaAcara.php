@@ -17,10 +17,12 @@ class PersonalLetterBeritaAcara extends Model
         'nomor',
         'tanggal_acara',
         'nama_pihak_pertama',
+        'pihak_pertama_user_id',
         'nip_pihak_pertama',
         'jabatan_pihak_pertama',
         'ttd_pihak_pertama',
         'pihak_kedua',
+        'pihak_kedua_user_id',
         'nik_pihak_kedua',
         'ttd_pihak_kedua',
         'telah_melaksanakan',
@@ -33,17 +35,29 @@ class PersonalLetterBeritaAcara extends Model
         'nik_mengetahui',
         'ttd_mengetahui',
         'generated_file',
+        'notifikasi_terkirim',
     ];
 
     protected $casts = [
         'tanggal_acara' => 'date',
         'tanggal_ttd' => 'date',
         'kegiatan' => 'array',
+        'notifikasi_terkirim' => 'boolean',
     ];
 
     public function user()
     {
         return $this->belongsTo(\App\Models\User::class);
+    }
+
+    public function pihakPertamaUser()
+    {
+        return $this->belongsTo(\App\Models\User::class, 'pihak_pertama_user_id');
+    }
+
+    public function pihakKeduaUser()
+    {
+        return $this->belongsTo(\App\Models\User::class, 'pihak_kedua_user_id');
     }
 
     public function scopeSearch($query, $term)

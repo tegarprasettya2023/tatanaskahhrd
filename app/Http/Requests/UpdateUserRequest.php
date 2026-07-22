@@ -2,50 +2,40 @@
 
 namespace App\Http\Requests;
 
-use App\Enums\Role;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 class UpdateUserRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     *
-     * @return bool
-     */
     public function authorize(): bool
     {
-        return auth()->user()->role == Role::ADMIN->status() || $this->id == auth()->user()->id;
+        return true;
     }
 
-    /**
-     * @return array
-     */
-    public function attributes(): array
-    {
-        return [
-            'name' => __('model.user.name'),
-            'email' => __('model.user.email'),
-            'phone' => __('model.user.phone'),
-        ];
-    }
-
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, mixed>
-     */
-public function rules(): array
+   public function rules(): array
 {
-    $userId = $this->route('user') ? $this->route('user')->id : auth()->id();
-    
+    $userId = $this->route('user')?->id;
+
     return [
-        'name' => ['required'],
-        'email' => ['required', 'email', Rule::unique('users')->ignore($userId)],
-        'phone' => ['nullable'],
+        'nik' => ['nullable', 'string', 'max:50', Rule::unique('users', 'nik')->ignore($userId)],   // ganti nip → nik
+        'name' => ['required', 'string', 'max:255'],
+        'nama_panggilan' => ['nullable', 'string', 'max:100'],
+        'jabatan' => ['nullable', 'string', 'max:255'],
+        'departemen' => ['nullable', 'string', 'max:255'],
+        'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($userId)],
+        'phone' => ['nullable', 'string', 'max:20'],
+        'role' => ['required', 'in:admin,staff,staff_pengawas'],
         'is_active' => ['nullable'],
-        // UPDATE: Max size jadi 5MB (5120 KB)
-        'profile_picture' => ['nullable', 'image', 'mimes:jpeg,jpg,png', 'max:5120'],
+        'reset_password' => ['nullable'],
+    ];
+}
+
+public function messages(): array
+{
+    return [
+        'email.unique' => 'Email ini sudah dipakai user lain.',
+        'nik.unique' => 'NIK ini sudah dipakai user lain.',   // ganti key & pesan
+        'role.in' => 'Role tidak valid.',
     ];
 }
 }

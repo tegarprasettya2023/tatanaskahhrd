@@ -32,10 +32,21 @@ Route::middleware(['auth'])->group(function () {
         return back();
     })->name('lang.switch');
 
-    Route::resource('user', \App\Http\Controllers\UserController::class)
-        ->except(['show', 'edit', 'create'])
-        ->middleware(['role:admin']);
+Route::middleware(['role:admin'])->prefix('user')->name('user.')->group(function () {
+    Route::get('search-karyawan', [\App\Http\Controllers\UserController::class, 'searchKaryawan'])->name('search-karyawan');
+    Route::post('import-excel', [\App\Http\Controllers\UserController::class, 'importExcel'])->name('import-excel');
+    Route::put('template-access', [\App\Http\Controllers\UserController::class, 'updateTemplateAccess'])->name('template-access.update');
+});
 
+Route::resource('user', \App\Http\Controllers\UserController::class)
+    ->except(['show', 'edit', 'create'])
+    ->middleware(['role:admin']);
+    
+Route::prefix('user')->name('user.')->group(function () {
+    Route::get('users/search', [\App\Http\Controllers\UserController::class, 'searchUsers'])->name('users.search');
+    Route::get('users/signature', [\App\Http\Controllers\UserController::class, 'getSavedSignature'])->name('users.signature');
+});
+    
 Route::get('profile', [\App\Http\Controllers\PageController::class, 'profile'])
     ->name('profile.show');
 Route::put('profile', [\App\Http\Controllers\PageController::class, 'profileUpdate'])
@@ -64,8 +75,7 @@ Route::put('profile/password', [\App\Http\Controllers\PageController::class, 'pa
     });
 
     // ==================== PERSONAL LETTER ====================
-    Route::prefix('transaction/personal')->name('transaction.personal.')->group(function () {
-        // Index gabungan semua surat pribadi
+Route::prefix('transaction/personal')->name('transaction.personal.')->middleware('template.access')->group(function () {        // Index gabungan semua surat pribadi
         Route::get('/', [BasePersonalLetterController::class, 'index'])->name('index');
 
         // Halaman pilih template

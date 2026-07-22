@@ -2,47 +2,35 @@
 
 namespace App\Http\Requests;
 
-use App\Enums\Role;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 class StoreUserRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     *
-     * @return bool
-     */
     public function authorize(): bool
     {
-        return auth()->user()->role == Role::ADMIN->status();
+        return true;
     }
 
-    /**
-     * @return array
-     */
-    public function attributes(): array
-    {
-        return [
-            'name' => __('model.user.name'),
-            'email' => __('model.user.email'),
-            'phone' => __('model.user.phone'),
-            'role' => __('model.user.role'),
-        ];
-    }
+ public function rules(): array
+{
+    return [
+        'nik' => ['nullable', 'string', 'max:50', 'unique:users,nik'],   // ganti nip → nik
+        'name' => ['required', 'string', 'max:255'],
+        'nama_panggilan' => ['nullable', 'string', 'max:100'],
+        'jabatan' => ['nullable', 'string', 'max:255'],
+        'departemen' => ['nullable', 'string', 'max:255'],
+        'email' => ['required', 'email', 'max:255', 'unique:users,email'],
+        'phone' => ['nullable', 'string', 'max:20'],
+        'role' => ['required', 'in:admin,staff,staff_pengawas'],
+    ];
+}
 
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, mixed>
-     */
-    public function rules(): array
-    {
-        return [
-            'name' => ['required'],
-            'role' => ['required'],
-            'email' => ['required', Rule::unique('users')],
-            'phone' => ['nullable'],
-        ];
-    }
+public function messages(): array
+{
+    return [
+        'email.unique' => 'Email ini sudah terdaftar sebagai akun user.',
+        'nik.unique' => 'NIK ini sudah terdaftar sebagai akun user.',   // ganti key & pesan
+        'role.in' => 'Role tidak valid.',
+    ];
+}
 }

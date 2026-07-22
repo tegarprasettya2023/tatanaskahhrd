@@ -31,8 +31,15 @@
             </a>
             <ul class="menu-sub">
                   <!-- Tambahan Surat Pribadi -->
-                <li class="menu-item {{ \Illuminate\Support\Facades\Route::is('transaction.personal.*') ? 'active' : '' }}">
-            <a href="{{ route('transaction.personal.index') }}" class="menu-link">
-                <div data-i18n="Surat Pribadi">Tata Naskah</div>
-            </a>
+               <li class="menu-item {{ \Illuminate\Support\Facades\Route::is('transaction.personal.*') ? 'active' : '' }}">
+    <a href="{{ route('transaction.personal.index') }}" class="menu-link">
+        <div data-i18n="Surat Pribadi">Tata Naskah</div>
+    </a>
+
+<li class="menu-item {{ \Illuminate\Support\Facades\Route::is('user.*') ? 'active' : '' }}">
+    <a href="{{ route('user.index') }}" class="menu-link">
+        <i class="menu-icon tf-icons bx bx-group"></i>
+        <div data-i18n="User Management">User Management</div>
+    </a>
+</li>
 </aside>

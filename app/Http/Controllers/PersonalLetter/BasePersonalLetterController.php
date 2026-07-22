@@ -242,7 +242,19 @@ class BasePersonalLetterController extends Controller
     }
 
     public function templates()
-    {
-        return view('pages.transaction.personal.templates');
+{
+    $user = auth()->user();
+    $allowedTemplateKeys = null; // admin = semua terbuka
+
+    if ($user && $user->role !== 'admin') {
+        $allowedTemplateKeys = \App\Models\DepartmentTemplateAccess::query()
+            ->forDepartemen($user->departemen)
+            ->pluck('template_key')
+            ->toArray();
     }
+
+    return view('pages.transaction.personal.templates', [
+        'allowedTemplateKeys' => $allowedTemplateKeys,
+    ]);
+}
 }

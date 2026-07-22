@@ -18,7 +18,7 @@ class ConfigSeeder extends Seeder
         Config::insert([
             [
                 'code' => 'default_password',
-                'value' => 'ptgm',
+                'value' => 'glen123',
             ],
             [
                 'code' => 'page_size',
@@ -26,31 +26,27 @@ class ConfigSeeder extends Seeder
             ],
             [
                 'code' => 'app_name',
-                'value' => 'Aplikasi Surat Menyurat',
+                'value' => 'Tata Naskah',
             ],
             [
                 'code' => 'institution_name',
-                'value' => 'PTGM',
+                'value' => 'PT Tritunggal Sentra Utama',
             ],
             [
                 'code' => 'institution_address',
-                'value' => 'Jl. Dr. Wahidin Sudirohusodo No.708, Kembangan, Kec. Kebomas, Kabupaten Gresik, Jawa Timur 61161',
+                'value' => 'Jl. Taman Ade Irma Suryani Nasution No.5, Surabaya 60271, Jawa Timur - Indonesia',
             ],
             [
                 'code' => 'institution_phone',
-                'value' => '085839797927',
+                'value' => '+62 813 3453 4535',
             ],
             [
                 'code' => 'institution_email',
-                'value' => 'admin@gmail.com',
+                'value' => 'info@gleneagles.co.id',
             ],
             [
                 'code' => 'language',
                 'value' => 'id',
-            ],
-            [
-                'code' => 'pic',
-                'value' => 'Annisa Maya',
             ],
         ]);
     }

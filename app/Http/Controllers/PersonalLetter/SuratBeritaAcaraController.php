@@ -4,6 +4,8 @@ namespace App\Http\Controllers\PersonalLetter;
 
 use App\Http\Controllers\Controller;
 use App\Models\PersonalLetterBeritaAcara;
+use App\Models\User;
+use App\Notifications\BeritaAcaraNotification;
 use Illuminate\Http\Request;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\Storage;
@@ -67,10 +69,12 @@ class SuratBeritaAcaraController extends Controller
             'kop_type' => 'required|in:klinik,lab,pt',
             'nomor' => 'required|string|max:255',
             'tanggal_acara' => 'required|date',
+            'pihak_pertama_user_id' => 'nullable|exists:users,id',
             'nama_pihak_pertama' => 'required|string|max:255',
             'nip_pihak_pertama' => 'required|string|max:255',
             'jabatan_pihak_pertama' => 'required|string|max:255',
             'ttd_pihak_pertama' => 'nullable|string',
+            'pihak_kedua_user_id' => 'nullable|exists:users,id',
             'pihak_kedua' => 'required|string|max:255',
             'nik_pihak_kedua' => 'nullable|string|max:255',
             'ttd_pihak_kedua' => 'nullable|string',
@@ -88,6 +92,12 @@ class SuratBeritaAcaraController extends Controller
 
         $validated['user_id'] = auth()->id();
         $letter = PersonalLetterBeritaAcara::create($validated);
+
+        // Simpan TTD ke akun user masing-masing biar bisa dipakai lagi di surat berikutnya
+        $this->simpanTtdKeUser($request->pihak_pertama_user_id, $request->ttd_pihak_pertama);
+        $this->simpanTtdKeUser($request->pihak_kedua_user_id, $request->ttd_pihak_kedua);
+
+        $this->kirimNotifikasi($letter);
 
         return redirect()
             ->route('transaction.personal.beritaacara.show', $letter->id)
@@ -114,10 +124,12 @@ class SuratBeritaAcaraController extends Controller
             'kop_type' => 'required|in:klinik,lab,pt',
             'nomor' => 'required|string|max:255',
             'tanggal_acara' => 'required|date',
+            'pihak_pertama_user_id' => 'nullable|exists:users,id',
             'nama_pihak_pertama' => 'required|string|max:255',
             'nip_pihak_pertama' => 'required|string|max:255',
             'jabatan_pihak_pertama' => 'required|string|max:255',
             'ttd_pihak_pertama' => 'nullable|string',
+            'pihak_kedua_user_id' => 'nullable|exists:users,id',
             'pihak_kedua' => 'required|string|max:255',
             'nik_pihak_kedua' => 'nullable|string|max:255',
             'ttd_pihak_kedua' => 'nullable|string',
@@ -134,6 +146,9 @@ class SuratBeritaAcaraController extends Controller
         ]);
 
         $letter->update($validated);
+
+        $this->simpanTtdKeUser($request->pihak_pertama_user_id, $request->ttd_pihak_pertama);
+        $this->simpanTtdKeUser($request->pihak_kedua_user_id, $request->ttd_pihak_kedua);
 
         if ($letter->generated_file) {
             Storage::delete('public/personal_letters/' . $letter->generated_file);
@@ -199,4 +214,45 @@ class SuratBeritaAcaraController extends Controller
 
         return $pdf->download($filename);
     }
+
+    /**
+     * Simpan TTD ke kolom ttd_tersimpan milik user, supaya bisa dipakai
+     * lagi otomatis di surat lain berikutnya.
+     */
+    private function simpanTtdKeUser(?int $userId, ?string $ttdBase64): void
+    {
+        if (!$userId || !$ttdBase64) {
+            return;
+        }
+
+        $user = User::find($userId);
+        if ($user) {
+            $user->update(['ttd_tersimpan' => $ttdBase64]);
+        }
+    }
+
+    /**
+     * Kirim notifikasi email ke pembuat surat & pihak-pihak yang
+     * terhubung ke akun User (pihak pertama & pihak kedua), tanpa duplikat.
+     */
+    private function kirimNotifikasi(PersonalLetterBeritaAcara $letter): void
+{
+    $penerimaIds = collect([
+        $letter->user_id,
+        $letter->pihak_pertama_user_id,
+        $letter->pihak_kedua_user_id,
+    ])->filter()->unique();
+
+    $penerimaUsers = User::whereIn('id', $penerimaIds)->get();
+
+    foreach ($penerimaUsers as $penerima) {
+        try {
+            $penerima->notify(new BeritaAcaraNotification($letter));
+        } catch (\Throwable $e) {
+            \Log::warning('Gagal kirim notifikasi Berita Acara ke user ' . $penerima->id . ': ' . $e->getMessage());
+        }
+    }
+
+    $letter->update(['notifikasi_terkirim' => true]);
+}
 }

@@ -28,22 +28,6 @@ class UserSeeder extends Seeder
     ]
 );
 
-        // direkktur
-        // User::create([
-        //     'name' => 'Direktur',
-        //     'email' => 'direktur@gmail.com',
-        //     'phone' => '082345678901',
-        //     'password' => Hash::make('ptgm'),
-        //     'role' => Role::STAFF->status(),
-        // ]);
 
-        // // Staff Pengawas
-        // User::create([
-        //     'name' => 'Staff Pengawas',
-        //     'email' => 'pengawas@gmail.com',
-        //     'phone' => '083456789012',
-        //     'password' => Hash::make('ptgm'),
-        //     'role' => Role::STAFF_PENGAWAS->status(),
-        // ]);
     }
 }
